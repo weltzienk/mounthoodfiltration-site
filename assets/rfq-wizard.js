@@ -601,12 +601,13 @@
               <svg class="h-7 w-7" viewBox="0 0 24 24" fill="none" stroke="#2ea836" stroke-width="2.2"><path d="M5 13l4 4L19 7"/></svg>
             </div>
             <div>
-              <h3 id="step3ResultTitle" class="text-base font-bold text-white">RFQ Received</h3>
-              <p id="step3ResultMsg" class="mt-1 text-xs text-muted">Our engineering team will review your specs and follow up shortly.</p>
+              <h3 id="step3ResultTitle" class="text-base font-bold text-white">RFQ Submitted</h3>
+              <p id="step3ResultMsg" class="mt-1 text-xs text-muted">Our engineering team will review your specs and follow up shortly. Feel free to keep browsing.</p>
+              <p id="step3RefLine" class="mt-1 font-mono text-[10px] text-muted"></p>
             </div>
             <div id="step3SuccessSummary" class="rounded-xl border border-white/10 bg-[#111113] p-3 text-left font-mono text-[10px] text-muted whitespace-pre-wrap"></div>
             <div id="step3FallbackArea" class="hidden space-y-1">
-              <p class="text-xs text-muted">Network issue? Use this direct link:</p>
+              <p class="text-xs text-muted">Sending is taking longer than usual &mdash; we&rsquo;ll keep retrying in the background. You can also email it directly:</p>
               <a id="qMailLink" href="#" class="font-mono text-xs font-semibold text-[#2ea836] hover:underline">Email RFQ directly →</a>
             </div>
           </div><!-- /step3SuccessBody -->
@@ -1073,6 +1074,8 @@
     if (s3form) s3form.classList.remove('hidden');
     if (s3success) s3success.classList.add('hidden');
     if (s3submitBtn) { s3submitBtn.disabled = false; s3submitBtn.textContent = 'SUBMIT RFQ →'; }
+    const s3fallback = document.getElementById('step3FallbackArea');
+    if (s3fallback) s3fallback.classList.add('hidden');
     if (drawerFooter) drawerFooter.classList.remove('hidden');
 
     goToWizardStep(1);
@@ -1093,6 +1096,7 @@
 
   async function submitCompactQuote(e) {
     e.preventDefault();
+    const ref = makeRfqRef();
 
     const qty      = document.getElementById('qQty')?.value.trim() || 'TBD';
     const shipDate = document.getElementById('qShipDate')?.value.trim() || 'N/A';
@@ -1210,50 +1214,115 @@
     // UI refs
     const formBody    = document.getElementById('step3FormBody');
     const successBody = document.getElementById('step3SuccessBody');
-    const resultIcon  = document.getElementById('step3ResultIcon');
-    const resultTitle = document.getElementById('step3ResultTitle');
-    const resultMsg   = document.getElementById('step3ResultMsg');
     const summaryBox  = document.getElementById('step3SuccessSummary');
     const fallback    = document.getElementById('step3FallbackArea');
     const mailLink    = document.getElementById('qMailLink');
     const submitBtn   = document.getElementById('wizardSubmitBtn');
     const footer      = document.getElementById('wizardFooter');
 
-    if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = 'Sending…'; }
+    if (submitBtn) submitBtn.disabled = true;
 
-    function showResult(ok) {
-      if (formBody)    formBody.classList.add('hidden');
-      if (successBody) successBody.classList.remove('hidden');
-      if (summaryBox)  summaryBox.textContent = summaryText;
-      if (mailLink)    mailLink.href = mailHref;
-      if (footer)      footer.classList.add('hidden');
-      if (!ok) {
-        if (resultIcon)  { resultIcon.className = 'mx-auto flex h-14 w-14 items-center justify-center rounded-full border border-yellow-500/40 bg-yellow-500/10'; resultIcon.innerHTML = '<svg class="h-7 w-7" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2.2"><path d="M12 9v4M12 17h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/></svg>'; }
-        if (resultTitle) resultTitle.textContent = 'Submission Note';
-        if (resultMsg)   resultMsg.textContent = 'Network issue. Please use the direct email link below.';
-        if (fallback)    fallback.classList.remove('hidden');
+    // Optimistic submit: confirm instantly, deliver in the background.
+    if (formBody)    formBody.classList.add('hidden');
+    if (successBody) successBody.classList.remove('hidden');
+    if (summaryBox)  summaryBox.textContent = `RFQ Ref: ${ref}\n${summaryText}`;
+    if (mailLink)    mailLink.href = mailHref;
+    if (fallback)    fallback.classList.add('hidden');
+    if (footer)      footer.classList.add('hidden');
+    const refLine = document.getElementById('step3RefLine');
+    if (refLine) refLine.textContent = `Reference: ${ref}`;
+
+    queueRfq({ id: ref, payload: {
+      _subject: `New Baghouse RFQ — Mount Hood Filtration (${ref})`,
+      _template: 'table',
+      _captcha: 'false',
+      'RFQ Ref': ref,
+      ...allFields
+    }});
+    deliverRfq(ref, {
+      onGiveUp: () => {
+        // Only surface the email fallback if this submission is still on screen.
+        const ref2 = document.getElementById('step3RefLine');
+        if (fallback && ref2 && ref2.textContent.includes(ref)) fallback.classList.remove('hidden');
       }
-    }
+    });
+  }
 
+  /* ── Background RFQ delivery ──────────────────────────────────────────
+     Each RFQ is saved to a small outbox in localStorage before sending, so
+     a slow network, a failed request or the visitor leaving the page does
+     not lose it. Unsent RFQs are retried on the next page load.          */
+  const RFQ_ENDPOINT = 'https://formsubmit.co/ajax/43a25cb8b3fde5915648ce87075176cf';
+  const OUTBOX_KEY = 'mhf_rfq_outbox';
+  const RETRY_DELAYS = [3000, 10000, 30000]; // after the first attempt
+  const inFlight = new Set();
+
+  function makeRfqRef() {
+    const d = new Date();
+    const ymd = `${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, '0')}${String(d.getDate()).padStart(2, '0')}`;
+    return `MHF-${ymd}-${Math.random().toString(36).slice(2, 6).toUpperCase()}`;
+  }
+
+  function readOutbox() {
+    try { return JSON.parse(localStorage.getItem(OUTBOX_KEY) || '[]') || []; } catch (_) { return []; }
+  }
+  function writeOutbox(list) {
     try {
-      const res  = await fetch('https://formsubmit.co/ajax/43a25cb8b3fde5915648ce87075176cf', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-        body: JSON.stringify({
-          _subject: 'New Baghouse RFQ — Mount Hood Filtration',
-          _template: 'table',
-          _captcha: 'false',
-          ...allFields
-        })
-      });
-      const data = await res.json().catch(() => ({}));
-      showResult(res.ok && data.success !== false);
-      if (!res.ok || data.success === false) {
-        if (fallback) fallback.classList.remove('hidden');
-      }
-    } catch (_err) {
-      showResult(false);
+      if (list.length) localStorage.setItem(OUTBOX_KEY, JSON.stringify(list.slice(-10)));
+      else localStorage.removeItem(OUTBOX_KEY);
+    } catch (_) { /* storage unavailable: delivery still runs from memory */ }
+  }
+  const memoryOutbox = {};
+  function queueRfq(item) {
+    memoryOutbox[item.id] = item;
+    writeOutbox([...readOutbox().filter((x) => x.id !== item.id), { ...item, queuedAt: Date.now() }]);
+  }
+  function dequeueRfq(id) {
+    delete memoryOutbox[id];
+    writeOutbox(readOutbox().filter((x) => x.id !== id));
+  }
+
+  async function postRfq(payload) {
+    const opts = {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify(payload)
+    };
+    let res;
+    try {
+      res = await fetch(RFQ_ENDPOINT, { ...opts, keepalive: true }); // survives page navigation
+    } catch (err) {
+      res = await fetch(RFQ_ENDPOINT, opts); // some browsers reject keepalive + CORS
     }
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok || data.success === false || data.success === 'false') throw new Error(`RFQ send failed (${res.status})`);
+  }
+
+  async function deliverRfq(id, { onGiveUp } = {}) {
+    if (inFlight.has(id)) return;
+    const item = memoryOutbox[id] || readOutbox().find((x) => x.id === id);
+    if (!item) return;
+    inFlight.add(id);
+    try {
+      for (let attempt = 0; attempt <= RETRY_DELAYS.length; attempt++) {
+        if (attempt) await new Promise((r) => setTimeout(r, RETRY_DELAYS[attempt - 1]));
+        try {
+          await postRfq(item.payload);
+          dequeueRfq(id);
+          return;
+        } catch (_) { /* retry */ }
+      }
+      if (onGiveUp) onGiveUp(); // stays in the outbox for the next page load
+    } finally {
+      inFlight.delete(id);
+    }
+  }
+
+  function flushRfqOutbox() {
+    const week = 7 * 24 * 3600 * 1000;
+    const list = readOutbox().filter((x) => !x.queuedAt || Date.now() - x.queuedAt < week);
+    writeOutbox(list);
+    list.forEach((x) => deliverRfq(x.id));
   }
 
   function copySpecText() {
@@ -1307,6 +1376,8 @@
     }
     renderDrawerOemChips();
     syncCellPlatePanel();
+    setTimeout(flushRfqOutbox, 1500);
+    window.addEventListener('online', flushRfqOutbox);
     setDrawerMode('bags');
     goToWizardStep(1);
   }
