@@ -14,26 +14,33 @@
   if (!root) return;
 
   const TYPES = {
-    round:    { label: 'Round Top-Load',        hint: 'Pulse-jet · drops in from the clean-air side', style: 'One-Piece Pulse-Jet Cage' },
-    snap:     { label: 'Round Snap-Band',       hint: 'Bag snaps into tube sheet · cage drops in',    style: 'One-Piece Pulse-Jet Cage' },
-    oval:     { label: 'Oval / Flat-Oval',      hint: 'Asphalt & low-headroom collectors',            style: '3-Piece Multi-Pocket Retainer Cage' },
-    envelope: { label: 'Envelope / Flat Panel', hint: 'Flat bags · side-access collectors',           style: 'One-Piece Pulse-Jet Cage' }
+    round:    { label: 'Round',                 hint: 'Pulse-jet standard · top-load or snap-band', style: 'One-Piece Pulse-Jet Cage' },
+    star:     { label: 'Star Ring',             hint: 'Star-profile support rings',                 style: 'One-Piece Pulse-Jet Cage' },
+    oval:     { label: 'Oval',                  hint: 'Asphalt & low-headroom collectors',          style: 'One-Piece Pulse-Jet Cage' },
+    envelope: { label: 'Envelope / Flat Panel', hint: 'Flat bags · side-access collectors',         style: 'One-Piece Pulse-Jet Cage' }
   };
   const DIAS = ['4.50', '4.75', '5.00', '5.50', '5.75', '6.00', '6.25'];
   const LENS = ['96', '120', '144', '168', '192', '240'];
   const COMMON = [
     ['round', '4.50', '96'], ['round', '4.50', '120'], ['round', '5.00', '120'], ['round', '5.75', '120'],
-    ['round', '6.00', '120'], ['round', '6.00', '144'], ['snap', '5.75', '144'], ['round', '6.25', '168'],
+    ['round', '6.00', '120'], ['round', '6.00', '144'], ['star', '6.00', '120'], ['round', '6.25', '168'],
     ['round', '6.00', '192'], ['round', '6.25', '240']
   ];
   const MATERIALS = ['Galvanized Steel (Standard)', 'Carbon / Basic Steel', '304 Stainless Steel', '316 Stainless Steel'];
   const BUILDS = [
     ['1', '1-Piece', '1-Piece — Turned Flange Top / Welded Cup'],
-    ['2', '2-Piece Split', '2-Piece Split — Twist-Lok'],
-    ['3', '3-Piece Split', '3-Piece Split — Asphalt / Multi-Pocket']
+    ['2', '2-Piece Twist-Lock', '2-Piece Split — Twist-Lok'],
+    ['3', '3-Piece Twist-Lock', '3-Piece Split — Asphalt / Multi-Pocket']
   ];
-  const TOPS = { round: ['Turned-Down Flange', 'Split Collar', 'Roll-Formed Flange'], snap: ['Flat Top (Snap-Band Bag)', 'Split Collar'], oval: ['Oval Flange Plate', 'Oval Split Collar'], envelope: ['Flat Flange Plate'] };
-  const VENTURIS = ['None', 'Spun Aluminum', 'Carbon Steel', '304 Stainless'];
+  const RTOPS = ['Turned-Down Flange', 'Roll-Formed Flange', 'Split Collar', 'Snap-Band (Flat Top)'];
+  const TOPS = { round: RTOPS, star: RTOPS, oval: ['Oval Flange Plate', 'Oval Split Collar'], envelope: ['Flat Flange Plate'] };
+  const VENTURIS = ['None', 'Spun Aluminum', 'Basic Steel', 'Galvanized Steel', 'Stainless Steel'];
+  const ICONS = {
+    round: '<circle cx="20" cy="20" r="14"/><circle cx="20" cy="20" r="17" opacity=".4"/>' + [...Array(10)].map((_, i) => { const t = i / 10 * 6.283; return `<circle cx="${(20 + Math.cos(t) * 14).toFixed(1)}" cy="${(20 + Math.sin(t) * 14).toFixed(1)}" r="1.6" fill="currentColor" stroke="none"/>`; }).join(''),
+    star: '<path d="' + [...Array(16)].map((_, i) => { const t = i / 16 * 6.283 - 1.571, r = i % 2 ? 10 : 16; return `${i ? 'L' : 'M'}${(20 + Math.cos(t) * r).toFixed(1)} ${(20 + Math.sin(t) * r).toFixed(1)}`; }).join('') + 'Z"/>',
+    oval: '<rect x="11" y="4" width="18" height="32" rx="9"/>',
+    envelope: '<rect x="13" y="3" width="14" height="34" rx="3"/><path d="M17 6V34M23 6V34" opacity=".5"/>'
+  };
 
   const st = { type: 'round', dia: '6.00', len: '120', wires: '12', mat: MATERIALS[0], build: '1', top: 'Turned-Down Flange', venturi: 'None', qty: '', oval: '' };
 
@@ -76,7 +83,7 @@
       out.push(`<text x="${x.toFixed(1)}" y="${yb + 22}" text-anchor="middle" font-size="9" fill="#fff" stroke="none" opacity=".6">SPLIT</text>`);
     }
     // top (left) flange / collar
-    if (st.type === 'snap') {
+    if (st.top.startsWith('Snap')) {
       P(`M${x0} ${yt - 3}V${yb + 3}`, 'stroke-width="3"');
     } else if (st.top.includes('Collar')) {
       out.push(`<rect x="${x0 - 14}" y="${yt - 6}" width="18" height="${h + 12}" rx="3"/>`);
@@ -111,10 +118,18 @@
         const px = ex + Math.cos(t) * (rw - 1), py = ey + Math.sin(t) * (rh - 1);
         out.push(`<circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="2.6" fill="#fff" stroke="none"/>`);
       }
+    } else if (st.type === 'star') {
+      const pts = nW, ro = 66, ri = 50;
+      out.push('<path d="' + [...Array(pts * 2)].map((_, i) => { const t = (i / (pts * 2)) * Math.PI * 2 - Math.PI / 2, r = i % 2 ? ri : ro; return `${i ? 'L' : 'M'}${(ex + Math.cos(t) * r).toFixed(1)} ${(ey + Math.sin(t) * r).toFixed(1)}`; }).join('') + 'Z"/>');
+      if (!st.top.startsWith('Snap')) out.push(`<circle cx="${ex}" cy="${ey}" r="${ro + 9}" opacity=".45"/>`);
+      for (let i = 0; i < pts; i++) {
+        const t = (i / pts) * Math.PI * 2 - Math.PI / 2;
+        out.push(`<circle cx="${(ex + Math.cos(t) * ro).toFixed(1)}" cy="${(ey + Math.sin(t) * ro).toFixed(1)}" r="2.8" fill="#fff" stroke="none"/>`);
+      }
     } else {
       const r = 66;
       out.push(`<circle cx="${ex}" cy="${ey}" r="${r}"/>`);
-      if (st.type !== 'snap') out.push(`<circle cx="${ex}" cy="${ey}" r="${r + 9}" opacity=".45"/>`);
+      if (!st.top.startsWith('Snap')) out.push(`<circle cx="${ex}" cy="${ey}" r="${r + 9}" opacity=".45"/>`);
       if (st.venturi !== 'None') out.push(`<circle cx="${ex}" cy="${ey}" r="${r * 0.55}" stroke-dasharray="4 3"/>`);
       for (let i = 0; i < nW; i++) {
         const t = (i / nW) * Math.PI * 2 - Math.PI / 2;
@@ -147,7 +162,7 @@
     const flat = st.type === 'oval' || st.type === 'envelope';
     return {
       'data-rfq-mode': 'cages',
-      'data-rfq-cage-style': TYPES[st.type].style,
+      'data-rfq-cage-style': st.build === '1' ? TYPES[st.type].style : (st.build === '2' ? 'Two-Piece Twist-Lock Cage' : '3-Piece Multi-Pocket Retainer Cage'),
       'data-rfq-diameter': flat ? (st.oval || '') : `${st.dia}"`,
       'data-rfq-length': st.len ? `${st.len}"` : '',
       'data-rfq-cage-material': st.mat,
@@ -170,7 +185,7 @@
           <div>${lab('1 · Cage type')}
             <div class="grid grid-cols-2 gap-2">${Object.entries(TYPES).map(([k, t]) =>
               `<button type="button" data-cb="type" data-val="${k}" class="rounded-lg border p-3 text-left transition ${st.type === k ? 'border-white bg-white text-black' : 'border-line bg-pureBlack text-white hover:border-white/60'}">
-                 <span class="block text-xs font-bold">${t.label}</span><span class="mt-0.5 block text-[10px] ${st.type === k ? 'text-black/60' : 'text-muted'}">${t.hint}</span></button>`).join('')}
+                 <span class="flex items-center gap-2.5"><svg viewBox="0 0 40 40" class="h-9 w-9 shrink-0" fill="none" stroke="currentColor" stroke-width="1.6">${ICONS[k]}</svg><span><span class="block text-xs font-bold">${t.label}</span><span class="mt-0.5 block text-[10px] ${st.type === k ? 'text-black/60' : 'text-muted'}">${t.hint}</span></span></span></button>`).join('')}
             </div>
           </div>
           <div>${lab(flat ? '2 · Cage size (W × D)' : '2 · Diameter (OD)')}
@@ -185,7 +200,7 @@
           </div>
           <div class="grid gap-5 sm:grid-cols-2">
             <div>${lab('4 · Vertical wires')}<div class="flex gap-1.5">${['10', '12', '20'].map((w) => btn('wires', w, w, st.wires === w, 'flex-1')).join('')}</div></div>
-            <div>${lab('5 · Construction')}<div class="flex gap-1.5">${BUILDS.map((b) => btn('build', b[0], b[1].replace(' Split', ''), st.build === b[0], 'flex-1')).join('')}</div></div>
+            <div>${lab('5 · Construction')}<div class="flex gap-1.5">${BUILDS.map((b) => btn('build', b[0], b[1].replace('-Piece Twist-Lock', '-Pc Twist'), st.build === b[0], 'flex-1')).join('')}</div></div>
           </div>
           <div>${lab('6 · Material')}<div class="grid grid-cols-2 gap-1.5">${MATERIALS.map((m) => btn('mat', m, m.replace(' (Standard)', ' (std)'), st.mat === m)).join('')}</div></div>
           <div class="grid gap-5 sm:grid-cols-2">
@@ -208,8 +223,14 @@
       <div class="mt-10">
         ${lab('Common pulse-jet cage sizes')}
         <div class="flex flex-wrap gap-1.5">${COMMON.map(([t, d, l]) =>
-          `<button type="button" data-cb-common="${t}|${d}|${l}" class="rounded-md border border-line bg-surface px-3 py-2 font-mono text-[11px] text-white transition hover:border-white">${d}" × ${l}"${t === 'snap' ? ' snap-band' : ''}</button>`).join('')}
+          `<button type="button" data-cb-common="${t}|${d}|${l}" class="rounded-md border border-line bg-surface px-3 py-2 font-mono text-[11px] text-white transition hover:border-white">${d}" × ${l}"${t === 'star' ? ' star ring' : ''}</button>`).join('')}
         </div>
+      </div>
+
+      <div class="mt-8 flex flex-col gap-4 rounded-xl border border-line bg-surface p-5 sm:flex-row sm:items-center">
+        <svg viewBox="0 0 120 60" class="h-14 w-28 shrink-0 text-white" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 10V50M6 14Q40 22 70 26H114M6 46Q40 38 70 34H114" /><path d="M70 26V34" opacity=".5"/><path d="M2 10H10M2 50H10" /></svg>
+        <div class="flex-1"><p class="text-sm font-bold text-white">Venturis only?</p><p class="mt-0.5 text-xs text-muted">Spun aluminum, basic, galvanized and stainless steel venturis &mdash; standard styles or built to your print.</p></div>
+        <a href="mailto:info@mounthoodfiltration.com?subject=RFQ%20-%20Venturis" data-rfq-mode="cages" data-rfq-cage-style="Spun Venturis" data-rfq-note="Venturis only — please quote. Material / size / quantity:" class="whitespace-nowrap rounded-md border border-white px-4 py-2.5 text-center text-xs font-bold tracking-wider text-white uppercase transition hover:bg-white hover:text-black">Quote Venturis</a>
       </div>`;
   }
 
