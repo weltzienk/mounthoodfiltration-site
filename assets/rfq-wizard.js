@@ -20,7 +20,9 @@
      data-rfq-cage-style    e.g. "Spun Venturis"
      data-rfq-end-cap       e.g. "Open / Open"
      data-rfq-valve-brand   e.g. "Goyen® (Original / Replacement)"
-     data-rfq-part-num      valve / kit part number
+     data-rfq-part-num      valve / kit part number, or cartridge OEM part number
+     data-rfq-diameter      bag/cage diameter, or cartridge OD
+     data-rfq-length        bag/cage length, or cartridge length
      data-rfq-service-type  e.g. "Fluorescent UV Dust Leak Detection"
      data-rfq-note          pre-filled note text
 
@@ -168,6 +170,7 @@
             <div id="dd-cartCap" class="custom-dd-menu absolute inset-x-0 z-30 mt-1 hidden rounded-md border border-line bg-pureBlack p-1 shadow-2xl">
               <button type="button" onclick="pickCustomOption('qCartCap', 'ddLabel-cartCap', 'Open / Closed w/ Bolt Hole')" class="block w-full rounded px-2.5 py-1.5 text-left font-mono text-xs text-white hover:bg-surface">Open / Closed w/ Bolt Hole</button>
               <button type="button" onclick="pickCustomOption('qCartCap', 'ddLabel-cartCap', 'Open / Open')" class="block w-full rounded px-2.5 py-1.5 text-left font-mono text-xs text-white hover:bg-surface">Open / Open</button>
+              <button type="button" onclick="pickCustomOption('qCartCap', 'ddLabel-cartCap', 'Open / Closed (Solid)')" class="block w-full rounded px-2.5 py-1.5 text-left font-mono text-xs text-white hover:bg-surface">Open / Closed (Solid)</button>
               <button type="button" onclick="pickCustomOption('qCartCap', 'ddLabel-cartCap', '3-Lug / 4-Lug Twist-Lock')" class="block w-full rounded px-2.5 py-1.5 text-left font-mono text-xs text-white hover:bg-surface">3-Lug / 4-Lug Twist-Lock</button>
               <button type="button" onclick="pickCustomOption('qCartCap', 'ddLabel-cartCap', 'Oval Cartridge (BCSOVSB / BCSOVNF)')" class="block w-full rounded px-2.5 py-1.5 text-left font-mono text-xs text-white hover:bg-surface">Oval Cartridge (BCSOVSB / BCSOVNF)</button>
             </div>
@@ -1036,9 +1039,18 @@
     if (preset.valveBrand) {
       pickCustomOption('qValveBrand', 'ddLabel-valveBrand', preset.valveBrand);
     }
+    const isCart = (preset.mode === 'cartridges');
     if (preset.partNum !== undefined) {
-      const partEl = document.getElementById('qValvePartNum');
+      const partEl = document.getElementById(isCart ? 'cartridgePartNumber' : 'qValvePartNum');
       if (partEl) partEl.value = preset.partNum;
+    }
+    if (isCart && (preset.diameter !== undefined || preset.length !== undefined)) {
+      const odEl = document.getElementById('qCartOptOD');
+      const lenEl = document.getElementById('qCartOptLen');
+      if (odEl) odEl.value = preset.diameter || '';
+      if (lenEl) lenEl.value = preset.length || '';
+      const det = odEl && odEl.closest('details');
+      if (det) det.open = true;
     }
     if (preset.valveVoltage !== undefined) {
       const voltEl = document.getElementById('qValveVoltage');
@@ -1047,11 +1059,11 @@
     if (preset.media) {
       pickCustomOption('qBagMedia', 'ddLabel-bagMedia', preset.media);
     }
-    if (preset.diameter !== undefined) {
+    if (!isCart && preset.diameter !== undefined) {
       const diaEl = document.getElementById('qDiameter');
       if (diaEl) diaEl.value = preset.diameter;
     }
-    if (preset.length !== undefined) {
+    if (!isCart && preset.length !== undefined) {
       const lenEl = document.getElementById('qLength');
       if (lenEl) lenEl.value = preset.length;
     }
