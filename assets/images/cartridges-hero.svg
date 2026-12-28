@@ -1,0 +1,153 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 600" preserveAspectRatio="xMidYMid slice" fill="none" stroke="#fff" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" font-family="JetBrains Mono, ui-monospace, monospace">
+<defs>
+<linearGradient id="fade" x1="0" x2="1"><stop offset="0" stop-color="#fff"/><stop offset=".26" stop-color="#fff"/><stop offset=".40" stop-color="#fff" stop-opacity="0"/><stop offset=".60" stop-color="#fff" stop-opacity="0"/><stop offset=".74" stop-color="#fff"/><stop offset="1" stop-color="#fff"/></linearGradient>
+<linearGradient id="vfade" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset=".25" stop-color="#fff"/><stop offset=".8" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity=".2"/></linearGradient>
+<mask id="m"><rect width="100%" height="100%" fill="url(#fade)"/></mask><mask id="mv"><rect width="100%" height="100%" fill="url(#vfade)"/></mask>
+<pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".9" fill="#fff" stroke="none"/></pattern>
+<marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10" fill="none" stroke="#fff" stroke-width="1.2"/></marker>
+</defs><g mask="url(#mv)"><g mask="url(#m)"><rect width="100%" height="100%" fill="url(#dots)" stroke="none" opacity=".22"/>
+<rect x="64.0" y="120" width="132" height="16" rx="4"/>
+<path d="M68.0 125H192.0" opacity=".45"/>
+<rect x="94.0" y="112" width="72.0" height="8" rx="2" opacity=".7"/>
+<path d="M70.0 136V436M190.0 136V436"/>
+<path d="M77.1 138V434" opacity="0.55"/>
+<path d="M84.1 138V434" opacity="0.3"/>
+<path d="M91.2 138V434" opacity="0.55"/>
+<path d="M98.2 138V434" opacity="0.3"/>
+<path d="M105.3 138V434" opacity="0.55"/>
+<path d="M112.4 138V434" opacity="0.3"/>
+<path d="M119.4 138V434" opacity="0.55"/>
+<path d="M126.5 138V434" opacity="0.3"/>
+<path d="M133.5 138V434" opacity="0.55"/>
+<path d="M140.6 138V434" opacity="0.3"/>
+<path d="M147.6 138V434" opacity="0.55"/>
+<path d="M154.7 138V434" opacity="0.3"/>
+<path d="M161.8 138V434" opacity="0.55"/>
+<path d="M168.8 138V434" opacity="0.3"/>
+<path d="M175.9 138V434" opacity="0.55"/>
+<path d="M182.9 138V434" opacity="0.3"/>
+<path d="M70.0 156H190.0" opacity=".25" stroke-dasharray="3 5"/>
+<path d="M70.0 196H190.0" opacity=".25" stroke-dasharray="3 5"/>
+<path d="M70.0 236H190.0" opacity=".25" stroke-dasharray="3 5"/>
+<path d="M70.0 276H190.0" opacity=".25" stroke-dasharray="3 5"/>
+<path d="M70.0 316H190.0" opacity=".25" stroke-dasharray="3 5"/>
+<path d="M70.0 356H190.0" opacity=".25" stroke-dasharray="3 5"/>
+<path d="M70.0 396H190.0" opacity=".25" stroke-dasharray="3 5"/>
+<rect x="64.0" y="436" width="132" height="16" rx="4"/>
+<rect x="94.0" y="452" width="72.0" height="8" rx="2" opacity=".7"/>
+<text x="130" y="98" font-size="10" fill="#fff" stroke="none" text-anchor="middle" opacity="0.75" letter-spacing="1.5">OPEN / OPEN</text>
+<path d="M60 120V452" opacity=".3"/><path d="M52 120H68M52 452H68" opacity=".5"/>
+<text x="46" y="290" font-size="10" fill="#fff" stroke="none" text-anchor="end" opacity="0.75" letter-spacing="1.5">26"</text>
+<path d="M64 476H196" marker-start="url(#ar)" marker-end="url(#ar)" opacity=".6"/>
+<text x="130" y="494" font-size="10" fill="#fff" stroke="none" text-anchor="middle" opacity="0.75" letter-spacing="1.5">13.8" OD</text>
+<rect x="269.0" y="150" width="122" height="16" rx="4"/>
+<path d="M273.0 155H387.0" opacity=".45"/>
+<rect x="297.0" y="142" width="66.0" height="8" rx="2" opacity=".7"/>
+<path d="M275.0 166V416M385.0 166V416"/>
+<path d="M282.3 168V414" opacity="0.55"/>
+<path d="M289.7 168V414" opacity="0.3"/>
+<path d="M297.0 168V414" opacity="0.55"/>
+<path d="M304.3 168V414" opacity="0.3"/>
+<path d="M311.7 168V414" opacity="0.55"/>
+<path d="M319.0 168V414" opacity="0.3"/>
+<path d="M326.3 168V414" opacity="0.55"/>
+<path d="M333.7 168V414" opacity="0.3"/>
+<path d="M341.0 168V414" opacity="0.55"/>
+<path d="M348.3 168V414" opacity="0.3"/>
+<path d="M355.7 168V414" opacity="0.55"/>
+<path d="M363.0 168V414" opacity="0.3"/>
+<path d="M370.3 168V414" opacity="0.55"/>
+<path d="M377.7 168V414" opacity="0.3"/>
+<path d="M275.0 186H385.0" opacity=".25" stroke-dasharray="3 5"/>
+<path d="M275.0 226H385.0" opacity=".25" stroke-dasharray="3 5"/>
+<path d="M275.0 266H385.0" opacity=".25" stroke-dasharray="3 5"/>
+<path d="M275.0 306H385.0" opacity=".25" stroke-dasharray="3 5"/>
+<path d="M275.0 346H385.0" opacity=".25" stroke-dasharray="3 5"/>
+<path d="M275.0 386H385.0" opacity=".25" stroke-dasharray="3 5"/>
+<rect x="269.0" y="416" width="122" height="16" rx="4"/>
+<path d="M330 432V460" stroke-width="2.4"/><path d="M321 446H339M321 452H339" opacity=".7"/>
+<text x="330" y="128" font-size="10" fill="#fff" stroke="none" text-anchor="middle" opacity="0.75" letter-spacing="1.5">OPEN / CLOSED</text>
+<text x="352" y="462" font-size="9" fill="#fff" stroke="none" text-anchor="start" opacity="0.75" letter-spacing="1.5">1/2" BOLT</text>
+<path d="M305 170V412M355 170V412" stroke-dasharray="5 6" opacity=".45"/>
+<text x="410" y="300" font-size="9" fill="#fff" stroke="none" text-anchor="start" opacity="0.6" letter-spacing="1.5">ID 8.38"</text>
+<path d="M404 296H362" stroke-dasharray="2 4" opacity=".5"/>
+<text x="40" y="560" font-size="10" fill="#fff" stroke="none" text-anchor="start" opacity="0.55" letter-spacing="1.5">FIG. 1 — PLEATED CARTRIDGES, SIDE VIEW</text>
+<circle cx="1290" cy="250" r="86"/><circle cx="1290" cy="250" r="72" opacity=".5"/><circle cx="1290" cy="250" r="47.300000000000004"/>
+<path d="M1339.9 250.0L1360.0 250.0" opacity=".3"/>
+<path d="M1339.3 257.8L1359.1 261.0" opacity=".3"/>
+<path d="M1337.4 265.4L1356.6 271.6" opacity=".3"/>
+<path d="M1334.4 272.6L1352.4 281.8" opacity=".3"/>
+<path d="M1330.4 279.3L1346.6 291.1" opacity=".3"/>
+<path d="M1325.3 285.3L1339.5 299.5" opacity=".3"/>
+<path d="M1319.3 290.4L1331.1 306.6" opacity=".3"/>
+<path d="M1312.6 294.4L1321.8 312.4" opacity=".3"/>
+<path d="M1305.4 297.4L1311.6 316.6" opacity=".3"/>
+<path d="M1297.8 299.3L1301.0 319.1" opacity=".3"/>
+<path d="M1290.0 299.9L1290.0 320.0" opacity=".3"/>
+<path d="M1282.2 299.3L1279.0 319.1" opacity=".3"/>
+<path d="M1274.6 297.4L1268.4 316.6" opacity=".3"/>
+<path d="M1267.4 294.4L1258.2 312.4" opacity=".3"/>
+<path d="M1260.7 290.4L1248.9 306.6" opacity=".3"/>
+<path d="M1254.7 285.3L1240.5 299.5" opacity=".3"/>
+<path d="M1249.6 279.3L1233.4 291.1" opacity=".3"/>
+<path d="M1245.6 272.6L1227.6 281.8" opacity=".3"/>
+<path d="M1242.6 265.4L1223.4 271.6" opacity=".3"/>
+<path d="M1240.7 257.8L1220.9 261.0" opacity=".3"/>
+<path d="M1240.1 250.0L1220.0 250.0" opacity=".3"/>
+<path d="M1240.7 242.2L1220.9 239.0" opacity=".3"/>
+<path d="M1242.6 234.6L1223.4 228.4" opacity=".3"/>
+<path d="M1245.6 227.4L1227.6 218.2" opacity=".3"/>
+<path d="M1249.6 220.7L1233.4 208.9" opacity=".3"/>
+<path d="M1254.7 214.7L1240.5 200.5" opacity=".3"/>
+<path d="M1260.7 209.6L1248.9 193.4" opacity=".3"/>
+<path d="M1267.4 205.6L1258.2 187.6" opacity=".3"/>
+<path d="M1274.6 202.6L1268.4 183.4" opacity=".3"/>
+<path d="M1282.2 200.7L1279.0 180.9" opacity=".3"/>
+<path d="M1290.0 200.1L1290.0 180.0" opacity=".3"/>
+<path d="M1297.8 200.7L1301.0 180.9" opacity=".3"/>
+<path d="M1305.4 202.6L1311.6 183.4" opacity=".3"/>
+<path d="M1312.6 205.6L1321.8 187.6" opacity=".3"/>
+<path d="M1319.3 209.6L1331.1 193.4" opacity=".3"/>
+<path d="M1325.3 214.7L1339.5 200.5" opacity=".3"/>
+<path d="M1330.4 220.7L1346.6 208.9" opacity=".3"/>
+<path d="M1334.4 227.4L1352.4 218.2" opacity=".3"/>
+<path d="M1337.4 234.6L1356.6 228.4" opacity=".3"/>
+<path d="M1339.3 242.2L1359.1 239.0" opacity=".3"/>
+<path d="M1271.2 166.1 L1271.4 145.6 L1308.6 145.6 L1308.8 166.1"/>
+<path d="M1372.1 275.7 L1389.7 286.1 L1371.1 318.3 L1353.3 308.2"/>
+<path d="M1226.7 308.2 L1208.9 318.3 L1190.3 286.1 L1207.9 275.7"/>
+<path d="M1290 250L1290 144" stroke-dasharray="3 5" opacity=".4"/><path d="M1290 250L1381.8 303.0" stroke-dasharray="3 5" opacity=".4"/>
+<path d="M1320 236A34 34 0 0 1 1326 262" opacity=".7"/>
+<text x="1334" y="252" font-size="10" fill="#fff" stroke="none" text-anchor="start" opacity="0.75" letter-spacing="1.5">120°</text>
+<text x="1290" y="384" font-size="10" fill="#fff" stroke="none" text-anchor="middle" opacity="0.75" letter-spacing="1.5">3-LUG TWIST-LOCK · TOP VIEW</text>
+<rect x="1454" y="160" width="92" height="160" rx="46"/><rect x="1468" y="176" width="64" height="128" rx="32" opacity=".5"/>
+<path d="M1534.0 240.0L1544.0 240.0" opacity=".3"/>
+<path d="M1533.0 255.8L1542.7 258.7" opacity=".3"/>
+<path d="M1530.1 270.7L1539.0 276.2" opacity=".3"/>
+<path d="M1525.4 283.8L1532.9 291.7" opacity=".3"/>
+<path d="M1519.3 294.3L1525.0 304.2" opacity=".3"/>
+<path d="M1512.1 301.7L1515.6 312.9" opacity=".3"/>
+<path d="M1504.1 305.5L1505.3 317.4" opacity=".3"/>
+<path d="M1495.9 305.5L1494.7 317.4" opacity=".3"/>
+<path d="M1487.9 301.7L1484.4 312.9" opacity=".3"/>
+<path d="M1480.7 294.3L1475.0 304.2" opacity=".3"/>
+<path d="M1474.6 283.8L1467.1 291.7" opacity=".3"/>
+<path d="M1469.9 270.7L1461.0 276.2" opacity=".3"/>
+<path d="M1467.0 255.8L1457.3 258.7" opacity=".3"/>
+<path d="M1466.0 240.0L1456.0 240.0" opacity=".3"/>
+<path d="M1467.0 224.2L1457.3 221.3" opacity=".3"/>
+<path d="M1469.9 209.3L1461.0 203.8" opacity=".3"/>
+<path d="M1474.6 196.2L1467.1 188.3" opacity=".3"/>
+<path d="M1480.7 185.7L1475.0 175.8" opacity=".3"/>
+<path d="M1487.9 178.3L1484.4 167.1" opacity=".3"/>
+<path d="M1495.9 174.5L1494.7 162.6" opacity=".3"/>
+<path d="M1504.1 174.5L1505.3 162.6" opacity=".3"/>
+<path d="M1512.1 178.3L1515.6 167.1" opacity=".3"/>
+<path d="M1519.3 185.7L1525.0 175.8" opacity=".3"/>
+<path d="M1525.4 196.2L1532.9 188.3" opacity=".3"/>
+<path d="M1530.1 209.3L1539.0 203.8" opacity=".3"/>
+<path d="M1533.0 224.2L1542.7 221.3" opacity=".3"/>
+<path d="M1454 344H1546" marker-start="url(#ar)" marker-end="url(#ar)" opacity=".6"/>
+<text x="1500" y="362" font-size="10" fill="#fff" stroke="none" text-anchor="middle" opacity="0.75" letter-spacing="1.5">11.4" × 14.4" OVAL</text>
+<text x="1540" y="560" font-size="10" fill="#fff" stroke="none" text-anchor="end" opacity="0.55" letter-spacing="1.5">FIG. 2 — END-CAP STYLES</text>
+</g></g></svg>
