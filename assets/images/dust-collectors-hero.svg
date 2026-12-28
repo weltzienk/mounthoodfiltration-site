@@ -92,22 +92,6 @@
 <path d="M1514 530H1532" opacity=".5"/>
 <path d="M1514 548H1532" opacity=".5"/>
 <text x="1320" y="590" font-size="10" fill="#fff" stroke="none" text-anchor="start" opacity="0.55" letter-spacing="1.5">FIG. 2 — SILO BIN VENT</text>
-<rect x="980" y="290" width="250" height="180"/>
-<path d="M1010 320V450" stroke-dasharray="5 5" opacity=".45"/>
-<path d="M1046 320V450" stroke-dasharray="5 5" opacity=".45"/>
-<path d="M1082 320V450" stroke-dasharray="5 5" opacity=".45"/>
-<path d="M1118 320V450" stroke-dasharray="5 5" opacity=".45"/>
-<path d="M1154 320V450" stroke-dasharray="5 5" opacity=".45"/>
-<path d="M1190 320V450" stroke-dasharray="5 5" opacity=".45"/>
-<path d="M980 314H1230" opacity=".55"/>
-<path d="M950 484H1240" stroke-width="2"/>
-<path d="M950 484L910 500" opacity=".8"/>
-<circle cx="1150" cy="514" r="18"/><circle cx="1150" cy="514" r="6" opacity=".6"/>
-<circle cx="1200" cy="514" r="18"/><circle cx="1200" cy="514" r="6" opacity=".6"/>
-<path d="M1000 484V560M986 560H1014" opacity=".7"/>
-<path d="M1230 360H1270V260M1230 386H1290V260" opacity=".8"/>
-<text x="980" y="276" font-size="9" fill="#fff" stroke="none" text-anchor="start" opacity="0.6" letter-spacing="1.5">MOBILE CARTRIDGE COLLECTOR</text>
-<path d="M900 560H1560" opacity=".4"/>
-<text x="980" y="590" font-size="10" fill="#fff" stroke="none" text-anchor="start" opacity="0.55" letter-spacing="1.5">FIG. 3 — MOBILE UNIT</text>
+<path d="M1180 560H1560" opacity=".4"/>
 </g>
 </g></g></svg>
