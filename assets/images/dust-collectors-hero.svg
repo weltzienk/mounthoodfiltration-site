@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 600" preserveAspectRatio="xMidYMid slice" fill="none" stroke="#fff" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" font-family="JetBrains Mono, ui-monospace, monospace">
+<defs>
+<linearGradient id="fade" x1="0" x2="1"><stop offset="0" stop-color="#fff"/><stop offset=".26" stop-color="#fff"/><stop offset=".40" stop-color="#fff" stop-opacity="0"/><stop offset=".60" stop-color="#fff" stop-opacity="0"/><stop offset=".72" stop-color="#fff"/><stop offset="1" stop-color="#fff"/></linearGradient>
+<linearGradient id="vfade" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".4"/><stop offset=".2" stop-color="#fff"/><stop offset=".85" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity=".25"/></linearGradient>
+<mask id="m"><rect width="100%" height="100%" fill="url(#fade)"/></mask><mask id="mv"><rect width="100%" height="100%" fill="url(#vfade)"/></mask>
+<pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".9" fill="#fff" stroke="none"/></pattern>
+</defs><g mask="url(#mv)"><g mask="url(#m)"><rect width="100%" height="100%" fill="url(#dots)" stroke="none" opacity=".22"/>
+<g transform="translate(8,48) scale(.84)">
+<rect x="150" y="170" width="250" height="230"/>
+<path d="M150 206H400" opacity=".6"/>
+<text x="160" y="194" font-size="9" fill="#fff" stroke="none" text-anchor="start" opacity="0.55" letter-spacing="1.5">CLEAN-AIR PLENUM</text>
+<path d="M176 214V384" stroke-dasharray="6 5" opacity=".45"/>
+<path d="M204 214V384" stroke-dasharray="6 5" opacity=".45"/>
+<path d="M232 214V384" stroke-dasharray="6 5" opacity=".45"/>
+<path d="M260 214V384" stroke-dasharray="6 5" opacity=".45"/>
+<path d="M288 214V384" stroke-dasharray="6 5" opacity=".45"/>
+<path d="M316 214V384" stroke-dasharray="6 5" opacity=".45"/>
+<path d="M344 214V384" stroke-dasharray="6 5" opacity=".45"/>
+<path d="M372 214V384" stroke-dasharray="6 5" opacity=".45"/>
+<path d="M146 182H404" opacity=".5"/>
+<rect x="170" y="154" width="12" height="16" opacity=".7"/>
+<rect x="210" y="154" width="12" height="16" opacity=".7"/>
+<rect x="250" y="154" width="12" height="16" opacity=".7"/>
+<rect x="290" y="154" width="12" height="16" opacity=".7"/>
+<rect x="330" y="154" width="12" height="16" opacity=".7"/>
+<rect x="370" y="154" width="12" height="16" opacity=".7"/>
+<path d="M144 148H406M144 148V170M406 148V170" opacity=".6"/>
+<path d="M150 400L250 480H300L400 400" />
+<rect x="258" y="480" width="34" height="18"/>
+<path d="M160 400V560M390 400V560M160 520L250 424M390 520L300 424" opacity=".7"/>
+<text x="275" y="530" font-size="9" fill="#fff" stroke="none" text-anchor="start" opacity="0.5" letter-spacing="1.5">AIRLOCK</text>
+<path d="M150 340H40M150 370H40" opacity=".85"/>
+<path d="M60 370V450M80 370V450M52 450H88" opacity=".7"/>
+<path d="M105 370V450M125 370V450M97 450H133" opacity=".7"/>
+<text x="40" y="328" font-size="9" fill="#fff" stroke="none" text-anchor="start" opacity="0.55" letter-spacing="1.5">MULTI-POINT PICKUP</text>
+<circle cx="470" cy="500" r="34"/><circle cx="470" cy="500" r="8" opacity=".6"/>
+<path d="M470 500L498.0 500.0" opacity=".4"/>
+<path d="M470 500L489.8 519.8" opacity=".4"/>
+<path d="M470 500L470.0 528.0" opacity=".4"/>
+<path d="M470 500L450.2 519.8" opacity=".4"/>
+<path d="M470 500L442.0 500.0" opacity=".4"/>
+<path d="M470 500L450.2 480.2" opacity=".4"/>
+<path d="M470 500L470.0 472.0" opacity=".4"/>
+<path d="M470 500L489.8 480.2" opacity=".4"/>
+<path d="M400 230H460V466M400 258H432V480" opacity=".8"/>
+<path d="M500 480H530V60M500 520H554V60" opacity=".85"/>
+<path d="M524 60H560" stroke-width="2"/>
+<text x="450" y="552" font-size="9" fill="#fff" stroke="none" text-anchor="start" opacity="0.5" letter-spacing="1.5">FAN</text>
+<text x="566" y="90" font-size="9" fill="#fff" stroke="none" text-anchor="start" opacity="0.55" letter-spacing="1.5">CLEAN AIR OUT</text>
+<path d="M20 560H620" opacity=".4"/>
+<text x="150" y="590" font-size="10" fill="#fff" stroke="none" text-anchor="start" opacity="0.55" letter-spacing="1.5">FIG. 1 — CENTRAL PULSE-JET BAGHOUSE</text>
+</g>
+<g transform="translate(252,48) scale(.84)">
+<rect x="1320" y="160" width="180" height="270"/>
+<path d="M1320 205H1500" opacity=".35"/>
+<path d="M1320 250H1500" opacity=".35"/>
+<path d="M1320 295H1500" opacity=".35"/>
+<path d="M1320 340H1500" opacity=".35"/>
+<path d="M1320 385H1500" opacity=".35"/>
+<path d="M1320 430L1390 500H1430L1500 430" />
+<path d="M1328 430V560M1492 430V560" opacity=".7"/>
+<path d="M1320 160L1410.0 134L1500 160" opacity=".8"/>
+<rect x="1376.0" y="64" width="68" height="62" rx="4"/>
+<rect x="1384.0" y="126" width="52" height="10"/>
+<path d="M1392.0 72V118" stroke-dasharray="4 4" opacity=".5"/>
+<path d="M1410.0 72V118" stroke-dasharray="4 4" opacity=".5"/>
+<path d="M1428.0 72V118" stroke-dasharray="4 4" opacity=".5"/>
+<text x="1456.0" y="90" font-size="9" fill="#fff" stroke="none" text-anchor="start" opacity="0.6" letter-spacing="1.5">BIN VENT</text>
+<path d="M1320 390H1280V530" opacity=".7"/>
+<text x="1210" y="546" font-size="9" fill="#fff" stroke="none" text-anchor="start" opacity="0.5" letter-spacing="1.5">FILL LINE</text>
+<path d="M1514 160V560M1532 160V560" opacity=".7"/>
+<path d="M1514 170H1532" opacity=".5"/>
+<path d="M1514 188H1532" opacity=".5"/>
+<path d="M1514 206H1532" opacity=".5"/>
+<path d="M1514 224H1532" opacity=".5"/>
+<path d="M1514 242H1532" opacity=".5"/>
+<path d="M1514 260H1532" opacity=".5"/>
+<path d="M1514 278H1532" opacity=".5"/>
+<path d="M1514 296H1532" opacity=".5"/>
+<path d="M1514 314H1532" opacity=".5"/>
+<path d="M1514 332H1532" opacity=".5"/>
+<path d="M1514 350H1532" opacity=".5"/>
+<path d="M1514 368H1532" opacity=".5"/>
+<path d="M1514 386H1532" opacity=".5"/>
+<path d="M1514 404H1532" opacity=".5"/>
+<path d="M1514 422H1532" opacity=".5"/>
+<path d="M1514 440H1532" opacity=".5"/>
+<path d="M1514 458H1532" opacity=".5"/>
+<path d="M1514 476H1532" opacity=".5"/>
+<path d="M1514 494H1532" opacity=".5"/>
+<path d="M1514 512H1532" opacity=".5"/>
+<path d="M1514 530H1532" opacity=".5"/>
+<path d="M1514 548H1532" opacity=".5"/>
+<text x="1320" y="590" font-size="10" fill="#fff" stroke="none" text-anchor="start" opacity="0.55" letter-spacing="1.5">FIG. 2 — SILO BIN VENT</text>
+<rect x="980" y="290" width="250" height="180"/>
+<path d="M1010 320V450" stroke-dasharray="5 5" opacity=".45"/>
+<path d="M1046 320V450" stroke-dasharray="5 5" opacity=".45"/>
+<path d="M1082 320V450" stroke-dasharray="5 5" opacity=".45"/>
+<path d="M1118 320V450" stroke-dasharray="5 5" opacity=".45"/>
+<path d="M1154 320V450" stroke-dasharray="5 5" opacity=".45"/>
+<path d="M1190 320V450" stroke-dasharray="5 5" opacity=".45"/>
+<path d="M980 314H1230" opacity=".55"/>
+<path d="M950 484H1240" stroke-width="2"/>
+<path d="M950 484L910 500" opacity=".8"/>
+<circle cx="1150" cy="514" r="18"/><circle cx="1150" cy="514" r="6" opacity=".6"/>
+<circle cx="1200" cy="514" r="18"/><circle cx="1200" cy="514" r="6" opacity=".6"/>
+<path d="M1000 484V560M986 560H1014" opacity=".7"/>
+<path d="M1230 360H1270V260M1230 386H1290V260" opacity=".8"/>
+<text x="980" y="276" font-size="9" fill="#fff" stroke="none" text-anchor="start" opacity="0.6" letter-spacing="1.5">MOBILE CARTRIDGE COLLECTOR</text>
+<path d="M900 560H1560" opacity=".4"/>
+<text x="980" y="590" font-size="10" fill="#fff" stroke="none" text-anchor="start" opacity="0.55" letter-spacing="1.5">FIG. 3 — MOBILE UNIT</text>
+</g>
+</g></g></svg>

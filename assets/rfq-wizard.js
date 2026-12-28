@@ -191,6 +191,7 @@
               <button type="button" onclick="pickCustomOption('qServiceScope', 'ddLabel-serviceScope', 'Fluorescent UV Dust Leak Detection')" class="block w-full rounded px-2.5 py-1.5 text-left font-mono text-sm text-white hover:bg-surface">Fluorescent UV Dust Leak Detection</button>
               <button type="button" onclick="pickCustomOption('qServiceScope', 'ddLabel-serviceScope', 'Ultrasonic Cleaning & Tubesheet Inspection')" class="block w-full rounded px-2.5 py-1.5 text-left font-mono text-sm text-white hover:bg-surface">Ultrasonic Cleaning &amp; Tubesheet Inspection</button>
               <button type="button" onclick="pickCustomOption('qServiceScope', 'ddLabel-serviceScope', 'Emergency Shutdown Support')" class="block w-full rounded px-2.5 py-1.5 text-left font-mono text-sm text-white hover:bg-surface">Emergency Shutdown Support</button>
+              <button type="button" onclick="pickCustomOption('qServiceScope', 'ddLabel-serviceScope', 'New Dust Collector / Baghouse System')" class="block w-full rounded px-2.5 py-1.5 text-left font-mono text-sm text-white hover:bg-surface">New Dust Collector / Baghouse System</button>
             </div>
           </div>
 
