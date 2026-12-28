@@ -18,7 +18,7 @@
      data-rfq-bag-style     e.g. "Pulse-Jet Bag"
      data-rfq-media         e.g. "PTFE / Teflon® 500°F"
      data-rfq-cage-style    e.g. "Spun Venturis"
-     data-rfq-cage-material / -cage-construction / -cage-wire
+     data-rfq-cage-material / -cage-construction / -cage-wire, data-rfq-bag-top / -bag-bottom / -fabric-weight / -wear-cuff
                             option text of the cage step-2 selects
      data-rfq-end-cap       e.g. "Open / Open"
      data-rfq-valve-brand   e.g. "Goyen® (Original / Replacement)"
@@ -1065,6 +1065,10 @@
     if (preset.media) {
       pickCustomOption('qBagMedia', 'ddLabel-bagMedia', preset.media);
     }
+    if (preset.bagTop) pickCustomOption('qTopConst', 'ddLabel-topConst', preset.bagTop);
+    if (preset.bagBottom) pickCustomOption('qBottomConst', 'ddLabel-botConst', preset.bagBottom);
+    if (preset.fabricWeight) pickCustomOption('qFabricWeight', 'ddLabel-fabricWeight', preset.fabricWeight);
+    if (preset.wearCuff) setWearCuff(preset.wearCuff);
     if (!isCart && preset.diameter !== undefined) {
       const diaEl = document.getElementById('qDiameter');
       if (diaEl) diaEl.value = preset.diameter;
@@ -1369,7 +1373,7 @@
   }
 
   /* ── data-rfq-* hooks ─────────────────────────────────────────────────── */
-  const PRESET_KEYS = ['mode', 'oem', 'bagStyle', 'media', 'cageStyle', 'endCap', 'valveBrand', 'partNum', 'serviceType', 'note', 'diameter', 'length', 'valveVoltage', 'cageMaterial', 'cageConstruction', 'cageWire'];
+  const PRESET_KEYS = ['mode', 'oem', 'bagStyle', 'media', 'cageStyle', 'endCap', 'valveBrand', 'partNum', 'serviceType', 'note', 'diameter', 'length', 'valveVoltage', 'cageMaterial', 'cageConstruction', 'cageWire', 'bagTop', 'bagBottom', 'fabricWeight', 'wearCuff'];
 
   function presetFromElement(el) {
     const preset = {};
