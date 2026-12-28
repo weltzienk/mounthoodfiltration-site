@@ -1295,7 +1295,7 @@
               <span class="block font-mono text-xs font-bold text-white">M25</span>
               <span class="mt-0.5 block text-[11px] text-muted">Turbo&trade; 1&quot; Repair Kit</span>
             </button>
-            <button onclick="openQuoteDrawer({ mode: 'valves', valveBrand: 'Taeha™ Replacements', partNum: 'TH-5440-B' })" class="rounded-lg border border-line bg-surface p-3 text-left transition hover:border-white">
+            <button onclick="openQuoteDrawer({ mode: 'valves', valveBrand: 'Taeha™ (Original / Replacement)', partNum: 'TH-5440-B' })" class="rounded-lg border border-line bg-surface p-3 text-left transition hover:border-white">
               <span class="block font-mono text-xs font-bold text-white">TH-5440-B</span>
               <span class="mt-0.5 block text-[11px] text-muted">Taeha&trade; 1.5&quot; Pulse Valve</span>
             </button>
@@ -1475,7 +1475,7 @@
       { label: 'ASCO® K276886 — Pulse Valve Diaphragm Rebuild Kit', tag: 'KIT #', preset: { mode: 'valves', valveBrand: 'ASCO® Replacements', partNum: 'K276886' } },
       { label: 'Mecair® DB114/C — Diaphragm Repair Kit (VNP / VEM Series)', tag: 'KIT #', preset: { mode: 'valves', valveBrand: 'Mecair® (Original / Replacement)', partNum: 'DB114/C' } },
       { label: 'Turbo™ M25 — 1" Pulse Valve Diaphragm Repair Kit', tag: 'KIT #', preset: { mode: 'valves', valveBrand: 'Turbo™ Replacements', partNum: 'M25' } },
-      { label: 'Taeha™ TH-5440-B — 1.5" Remote Pilot Pulse-Jet Valve', tag: 'VALVE #', preset: { mode: 'valves', valveBrand: 'Taeha™ Replacements', partNum: 'TH-5440-B' } },
+      { label: 'Taeha™ TH-5440-B — 1.5" Remote Pilot Pulse-Jet Valve', tag: 'VALVE #', preset: { mode: 'valves', valveBrand: 'Taeha™ (Original / Replacement)', partNum: 'TH-5440-B' } },
       { label: 'Autel™ 3-8V8000-331 — Sequential Timer Controller Board', tag: 'BOARD #', preset: { mode: 'valves', valveBrand: 'Autel™ / Timer & Controller Boards', partNum: '3-8V8000-331' } },
       { label: 'Fluorescent UV Leak Detection Powder & Blacklight Inspection', tag: 'SERVICE', preset: { mode: 'services', serviceType: 'Fluorescent UV Dust Leak Detection' } }
     ];
@@ -1602,7 +1602,7 @@
         { re: /\bgoyen\b|\brca\d|\bca\d{2}t|\bk2000\b|\bk2003\b|\bk2034\b|\bk2501\b|\bk2529\b|\bk4000\b|\bk4502\b|\bk7600\b/, brand: 'Goyen® (Original / Replacement)' },
         { re: /\basco\b|\bk276886\b|\bk238870\b/, brand: 'ASCO® Replacements' },
         { re: /\bmecair\b|\bdb114/, brand: 'Mecair® (Original / Replacement)' },
-        { re: /\btaeha\b|\bth-5440/, brand: 'Taeha™ Replacements' },
+        { re: /\btaeha\b|\bth-5440/, brand: 'Taeha™ (Original / Replacement)' },
         { re: /\bturbo\b|\bm25\b/, brand: 'Turbo™ Replacements' },
         { re: /\bautel\b|\btimer\b|\bboard\b|\b3-8v8000/, brand: 'Autel™ / Timer & Controller Boards' }
       ];
@@ -1637,7 +1637,7 @@
       let brand = 'Goyen® (Original / Replacement)';
       if (/\basco\b|\bk276886\b|\bk238870\b/.test(lower)) brand = 'ASCO® Replacements';
       else if (/\bmecair\b|\bdb114/.test(lower)) brand = 'Mecair® (Original / Replacement)';
-      else if (/\btaeha\b|\bth-5440/.test(lower)) brand = 'Taeha™ Replacements';
+      else if (/\btaeha\b|\bth-5440/.test(lower)) brand = 'Taeha™ (Original / Replacement)';
       else if (/\bturbo\b|\bm25\b/.test(lower)) brand = 'Turbo™ Replacements';
       else if (/\bautel\b|\btimer\b|\bboard\b|\b3-8v8000/.test(lower)) brand = 'Autel™ / Timer & Controller Boards';
 
