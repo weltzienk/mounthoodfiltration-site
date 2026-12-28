@@ -18,6 +18,8 @@
      data-rfq-bag-style     e.g. "Pulse-Jet Bag"
      data-rfq-media         e.g. "PTFE / Teflon® 500°F"
      data-rfq-cage-style    e.g. "Spun Venturis"
+     data-rfq-cage-material / -cage-construction / -cage-wire
+                            option text of the cage step-2 selects
      data-rfq-end-cap       e.g. "Open / Open"
      data-rfq-valve-brand   e.g. "Goyen® (Original / Replacement)"
      data-rfq-part-num      valve / kit part number, or cartridge OEM part number
@@ -1033,6 +1035,10 @@
     if (preset.endCap) {
       pickCustomOption('qCartCap', 'ddLabel-cartCap', preset.endCap);
     }
+    [['cageMaterial', 'qCageMaterial'], ['cageConstruction', 'qCageConstruction'], ['cageWire', 'qCageWireVenturi']].forEach(([key, id]) => {
+      const el = document.getElementById(id);
+      if (el && preset[key] && [...el.options].some((o) => o.value === preset[key])) el.value = preset[key];
+    });
     if (preset.serviceType) {
       pickCustomOption('qServiceScope', 'ddLabel-serviceScope', preset.serviceType);
     }
@@ -1363,7 +1369,7 @@
   }
 
   /* ── data-rfq-* hooks ─────────────────────────────────────────────────── */
-  const PRESET_KEYS = ['mode', 'oem', 'bagStyle', 'media', 'cageStyle', 'endCap', 'valveBrand', 'partNum', 'serviceType', 'note', 'diameter', 'length', 'valveVoltage'];
+  const PRESET_KEYS = ['mode', 'oem', 'bagStyle', 'media', 'cageStyle', 'endCap', 'valveBrand', 'partNum', 'serviceType', 'note', 'diameter', 'length', 'valveVoltage', 'cageMaterial', 'cageConstruction', 'cageWire'];
 
   function presetFromElement(el) {
     const preset = {};

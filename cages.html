@@ -190,8 +190,22 @@
         <p class="font-mono text-xs font-semibold tracking-[0.22em] text-muted uppercase">Cages &amp; Venturis</p>
         <h1 class="mx-auto mt-3 max-w-3xl text-3xl font-extrabold tracking-tight text-white sm:text-5xl">Wire Filter Cages &amp; Spun Venturis.</h1>
         <p class="mx-auto mt-4 max-w-2xl text-sm text-muted sm:text-base">Custom and OEM-replacement dust collector filter cages in carbon steel, galvanized steel, and 304/316 stainless. Oval, round, snap-ring, venturi, and multi-piece split-cage configurations for every baghouse type.</p>
-        <div class="mt-7">
-          <a href="mailto:info@mounthoodfiltration.com?subject=RFQ%20-%20Cages%20%26%20Venturis" data-rfq-mode="cages" class="rounded-md bg-white px-5 py-2.5 text-xs font-bold tracking-wider text-black uppercase transition hover:bg-neutral-200">Request a Quote</a>
+        <div class="mt-7 flex flex-wrap items-center justify-center gap-2">
+          <a href="mailto:info@mounthoodfiltration.com?subject=RFQ%20-%20Cages%20%26%20Venturis" data-rfq-mode="cages" class="whitespace-nowrap rounded-md bg-white px-5 py-2.5 text-xs font-bold tracking-wider text-black uppercase transition hover:bg-neutral-200">Request a Quote</a>
+          <a href="#builder" class="whitespace-nowrap rounded-md border border-line px-5 py-2.5 text-xs font-bold tracking-wider text-white uppercase transition hover:border-white">Build Your Cage</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- CAGE CONFIGURATOR (logic + markup: assets/cage-configurator.js) -->
+    <section id="builder" class="scroll-mt-20 border-b border-line">
+      <div class="mx-auto max-w-6xl px-4 py-14 sm:px-8">
+        <div class="mb-6 border-b border-line pb-4">
+          <h2 class="text-xl font-bold text-white sm:text-2xl">Build Your Cage</h2>
+          <p class="mt-1 text-xs text-muted">Pick the type, size, wires and material &mdash; the drawing updates as you go. Hit <span class="font-semibold text-white">Quote This Cage</span> and every spec is pre-filled.</p>
+        </div>
+        <div id="cageBuilder">
+          <p class="rounded-xl border border-line bg-surface px-5 py-8 text-center font-mono text-xs text-muted">Loading cage builder&hellip; or <a href="mailto:info@mounthoodfiltration.com?subject=RFQ%20-%20Cages" data-rfq-mode="cages" class="underline text-white">request a quote</a>.</p>
         </div>
       </div>
     </section>
@@ -446,6 +460,7 @@
   </footer>
 
   <script src="assets/rfq-wizard.js"></script>
+  <script src="assets/cage-configurator.js" defer></script>
   <script src="assets/quick-contact.js"></script>
   <script>
     function mhfToggleFaq(btn) {
