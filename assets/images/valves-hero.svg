@@ -1,0 +1,137 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 600" preserveAspectRatio="xMidYMid slice" fill="none" stroke="#fff" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" font-family="JetBrains Mono, ui-monospace, monospace">
+<defs>
+<linearGradient id="fade" x1="0" x2="1" y1="0" y2="0">
+ <stop offset="0" stop-color="#fff"/><stop offset=".26" stop-color="#fff"/><stop offset=".40" stop-color="#fff" stop-opacity="0"/>
+ <stop offset=".60" stop-color="#fff" stop-opacity="0"/><stop offset=".74" stop-color="#fff"/><stop offset="1" stop-color="#fff"/></linearGradient>
+<linearGradient id="vfade" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset=".25" stop-color="#fff"/><stop offset=".8" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity=".2"/></linearGradient>
+<mask id="m"><rect width="100%" height="100%" fill="url(#fade)"/></mask>
+<mask id="mv"><rect width="100%" height="100%" fill="url(#vfade)"/></mask>
+<pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".9" fill="#fff" stroke="none"/></pattern>
+<marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10" fill="none" stroke="#fff" stroke-width="1.2"/></marker>
+</defs>
+<g mask="url(#mv)"><g mask="url(#m)">
+<rect width="100%" height="100%" fill="url(#dots)" stroke="none" opacity=".22"/>
+<rect x="-20" y="150" width="200" height="56" rx="4"/>
+<path d="M-20 162H180M-20 194H180" opacity=".35"/>
+<text x="10" y="140" font-size="10" fill="#fff" stroke="none" text-anchor="start" opacity="0.75" letter-spacing="1.5">AIR HEADER Ø6"</text>
+<path d="M120 206V300H190"/><path d="M150 206V270H190"/>
+<path d="M120 214L150 219" opacity=".45"/>
+<path d="M120 222L150 227" opacity=".45"/>
+<path d="M120 230L150 235" opacity=".45"/>
+<path d="M120 238L150 243" opacity=".45"/>
+<path d="M120 246L150 251" opacity=".45"/>
+<path d="M120 254L150 259" opacity=".45"/>
+<path d="M190 250H330Q360 250 360 280V390Q360 420 330 420H300V440H230V420H220Q190 420 190 390Z"/>
+<path d="M190 300H175V270H190" />
+<rect x="180" y="214" width="190" height="36" rx="10"/>
+<circle cx="196" cy="232" r="5"/><path d="M193 232H199" opacity=".6"/>
+<circle cx="228" cy="232" r="5"/><path d="M225 232H231" opacity=".6"/>
+<circle cx="322" cy="232" r="5"/><path d="M319 232H325" opacity=".6"/>
+<circle cx="354" cy="232" r="5"/><path d="M351 232H357" opacity=".6"/>
+<path d="M205 262Q275 300 345 262" stroke-dasharray="5 5" opacity=".7"/><path d="M240 300H310V330H240Z" stroke-dasharray="4 4" opacity=".5"/>
+<path d="M275 330V420" stroke-dasharray="3 6" opacity=".5"/>
+<rect x="235" y="440" width="60" height="180"/>
+<path d="M235 448L295 454" opacity=".45"/>
+<path d="M235 457L295 463" opacity=".45"/>
+<path d="M235 466L295 472" opacity=".45"/>
+<path d="M235 475L295 481" opacity=".45"/>
+<path d="M235 484L295 490" opacity=".45"/>
+<path d="M235 493L295 499" opacity=".45"/>
+<path d="M235 502L295 508" opacity=".45"/>
+<path d="M235 511L295 517" opacity=".45"/>
+<path d="M262 214V196"/><rect x="226" y="120" width="72" height="76" rx="6"/>
+<path d="M234 132H290" opacity=".35"/>
+<path d="M234 139H290" opacity=".35"/>
+<path d="M234 146H290" opacity=".35"/>
+<path d="M234 153H290" opacity=".35"/>
+<path d="M234 160H290" opacity=".35"/>
+<path d="M234 167H290" opacity=".35"/>
+<path d="M234 174H290" opacity=".35"/>
+<path d="M234 181H290" opacity=".35"/>
+<path d="M234 188H290" opacity=".35"/>
+<rect x="298" y="136" width="40" height="44" rx="3"/><circle cx="318" cy="158" r="7"/><path d="M338 158C380 158 380 128 430 128H470"/>
+<rect x="240" y="104" width="44" height="16" rx="3"/>
+<path d="M226 150H212V166H226"/>
+<path d="M190 470V500M360 470V500" opacity=".5"/><path d="M196 492H354" marker-start="url(#ar)" marker-end="url(#ar)" opacity=".6"/>
+<text x="305" y="486" font-size="10" fill="#fff" stroke="none" text-anchor="start" opacity="0.75" letter-spacing="1.5">1-1/2" NPT</text>
+<path d="M400 120V420" opacity=".25"/><path d="M392 120H408M392 420H408" opacity=".5"/>
+<text x="414" y="276" font-size="10" fill="#fff" stroke="none" text-anchor="start" opacity="0.75" letter-spacing="1.5">DIAPHRAGM</text>
+<text x="414" y="290" font-size="10" fill="#fff" stroke="none" text-anchor="start" opacity="0.75" letter-spacing="1.5">PULSE VALVE</text>
+<path d="M405 284H350" stroke-dasharray="2 4" opacity=".5"/>
+<text x="480" y="132" font-size="10" fill="#fff" stroke="none" text-anchor="start" opacity="0.75" letter-spacing="1.5">24 VDC · 110/120 VAC</text>
+<text x="30" y="560" font-size="10" fill="#fff" stroke="none" text-anchor="start" opacity="0.55" letter-spacing="1.5">FIG. 1 — RIGHT-ANGLE PULSE VALVE, SECTION A-A</text>
+<rect x="1150" y="150" width="390" height="300" rx="10"/><rect x="1158" y="158" width="374" height="284" rx="6" opacity=".25"/>
+<circle cx="1170" cy="170" r="7"/><circle cx="1170" cy="170" r="2.5"/>
+<circle cx="1520" cy="170" r="7"/><circle cx="1520" cy="170" r="2.5"/>
+<circle cx="1170" cy="430" r="7"/><circle cx="1170" cy="430" r="2.5"/>
+<circle cx="1520" cy="430" r="7"/><circle cx="1520" cy="430" r="2.5"/>
+<rect x="1300" y="210" width="90" height="90" rx="4"/><circle cx="1312" cy="222" r="3"/>
+<path d="M1310 210V202M1310 300V308"/>
+<path d="M1300 220H1292M1390 220H1398"/>
+<path d="M1320 210V202M1320 300V308"/>
+<path d="M1300 230H1292M1390 230H1398"/>
+<path d="M1330 210V202M1330 300V308"/>
+<path d="M1300 240H1292M1390 240H1398"/>
+<path d="M1340 210V202M1340 300V308"/>
+<path d="M1300 250H1292M1390 250H1398"/>
+<path d="M1350 210V202M1350 300V308"/>
+<path d="M1300 260H1292M1390 260H1398"/>
+<path d="M1360 210V202M1360 300V308"/>
+<path d="M1300 270H1292M1390 270H1398"/>
+<path d="M1370 210V202M1370 300V308"/>
+<path d="M1300 280H1292M1390 280H1398"/>
+<path d="M1380 210V202M1380 300V308"/>
+<path d="M1300 290H1292M1390 290H1398"/>
+<text x="1345" y="260" font-size="11" fill="#fff" stroke="none" text-anchor="middle" opacity="0.75" letter-spacing="1.5">MCU</text>
+<circle cx="1210" cy="220" r="18"/><circle cx="1210" cy="220" r="11" opacity=".5"/><path d="M1210 220L1219 209"/>
+<text x="1238" y="224" font-size="9" fill="#fff" stroke="none" text-anchor="start" opacity="0.75" letter-spacing="1.5">ON</text>
+<circle cx="1210" cy="282" r="18"/><circle cx="1210" cy="282" r="11" opacity=".5"/><path d="M1210 282L1219 271"/>
+<text x="1238" y="286" font-size="9" fill="#fff" stroke="none" text-anchor="start" opacity="0.75" letter-spacing="1.5">OFF</text>
+<circle cx="1210" cy="344" r="18"/><circle cx="1210" cy="344" r="11" opacity=".5"/><path d="M1210 344L1219 333"/>
+<text x="1238" y="348" font-size="9" fill="#fff" stroke="none" text-anchor="start" opacity="0.75" letter-spacing="1.5">CYCLE</text>
+<rect x="1425" y="202" width="40" height="44" rx="3"/><path d="M1433 214H1457M1433 224H1457" opacity=".45"/>
+<rect x="1477" y="202" width="40" height="44" rx="3"/><path d="M1485 214H1509M1485 224H1509" opacity=".45"/>
+<rect x="1425" y="260" width="40" height="44" rx="3"/><path d="M1433 272H1457M1433 282H1457" opacity=".45"/>
+<rect x="1477" y="260" width="40" height="44" rx="3"/><path d="M1485 272H1509M1485 282H1509" opacity=".45"/>
+<rect x="1425" y="318" width="40" height="44" rx="3"/><path d="M1433 330H1457M1433 340H1457" opacity=".45"/>
+<circle cx="1202" cy="382" r="4.5"/>
+<circle cx="1233" cy="382" r="4.5"/>
+<circle cx="1264" cy="382" r="4.5"/>
+<circle cx="1295" cy="382" r="4.5"/>
+<circle cx="1326" cy="382" r="4.5"/>
+<circle cx="1357" cy="382" r="4.5"/>
+<circle cx="1388" cy="382" r="4.5"/>
+<circle cx="1419" cy="382" r="4.5"/>
+<circle cx="1450" cy="382" r="4.5"/>
+<circle cx="1481" cy="382" r="4.5"/>
+<rect x="1180" y="398" width="330" height="34" rx="3"/>
+<rect x="1182" y="404" width="22" height="22" rx="2" opacity=".6"/><circle cx="1193" cy="415" r="6"/><path d="M1189 411L1197 419"/>
+<rect x="1215" y="404" width="22" height="22" rx="2" opacity=".6"/><circle cx="1226" cy="415" r="6"/><path d="M1222 411L1230 419"/>
+<rect x="1248" y="404" width="22" height="22" rx="2" opacity=".6"/><circle cx="1259" cy="415" r="6"/><path d="M1255 411L1263 419"/>
+<rect x="1281" y="404" width="22" height="22" rx="2" opacity=".6"/><circle cx="1292" cy="415" r="6"/><path d="M1288 411L1296 419"/>
+<rect x="1314" y="404" width="22" height="22" rx="2" opacity=".6"/><circle cx="1325" cy="415" r="6"/><path d="M1321 411L1329 419"/>
+<rect x="1347" y="404" width="22" height="22" rx="2" opacity=".6"/><circle cx="1358" cy="415" r="6"/><path d="M1354 411L1362 419"/>
+<rect x="1380" y="404" width="22" height="22" rx="2" opacity=".6"/><circle cx="1391" cy="415" r="6"/><path d="M1387 411L1395 419"/>
+<rect x="1413" y="404" width="22" height="22" rx="2" opacity=".6"/><circle cx="1424" cy="415" r="6"/><path d="M1420 411L1428 419"/>
+<rect x="1446" y="404" width="22" height="22" rx="2" opacity=".6"/><circle cx="1457" cy="415" r="6"/><path d="M1453 411L1461 419"/>
+<rect x="1479" y="404" width="22" height="22" rx="2" opacity=".6"/><circle cx="1490" cy="415" r="6"/><path d="M1486 411L1494 419"/>
+<path d="M1202 377V362L1310 320V308" opacity=".3"/>
+<path d="M1233 377V362L1320 320V308" opacity=".3"/>
+<path d="M1264 377V362L1330 320V308" opacity=".3"/>
+<path d="M1295 377V362L1340 320V308" opacity=".3"/>
+<path d="M1326 377V362L1350 320V308" opacity=".3"/>
+<path d="M1357 377V362L1360 320V308" opacity=".3"/>
+<path d="M1388 377V362L1370 320V308" opacity=".3"/>
+<path d="M1419 377V362L1380 320V308" opacity=".3"/>
+<path d="M1450 377V362L1380 320V308" opacity=".3"/>
+<path d="M1481 377V362L1380 320V308" opacity=".3"/>
+<path d="M1398 230H1412V224H1425M1398 260H1418V282H1425" opacity=".35"/>
+<path d="M1193 432C1193 518 1073 508 1033 598" opacity=".35"/>
+<path d="M1226 432C1226 518 1116 508 1078 598" opacity=".35"/>
+<path d="M1259 432C1259 518 1159 508 1123 598" opacity=".35"/>
+<path d="M1292 432C1292 518 1202 508 1168 598" opacity=".35"/>
+<text x="1150" y="134" font-size="10" fill="#fff" stroke="none" text-anchor="start" opacity="0.7" letter-spacing="1.5">TIMER BOARD · 10 CH · ΔP CLEAN-ON-DEMAND</text>
+<path d="M1150 476H1540" marker-start="url(#ar)" marker-end="url(#ar)" opacity=".5"/>
+<text x="1345.0" y="494" font-size="10" fill="#fff" stroke="none" text-anchor="middle" opacity="0.75" letter-spacing="1.5">CH 01 — CH 10</text>
+<text x="1540" y="560" font-size="10" fill="#fff" stroke="none" text-anchor="end" opacity="0.55" letter-spacing="1.5">FIG. 2 — SEQUENTIAL TIMER BOARD</text>
+</g></g></svg>
