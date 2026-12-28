@@ -123,6 +123,7 @@
               <button type="button" onclick="setDrawerMode('cages'); closeAllCustomDropdowns()" class="block w-full rounded px-2.5 py-1.5 text-left font-mono text-sm text-white hover:bg-surface">Cages &amp; Venturis</button>
               <button type="button" onclick="setDrawerMode('cartridges'); closeAllCustomDropdowns()" class="block w-full rounded px-2.5 py-1.5 text-left font-mono text-sm text-white hover:bg-surface">Cartridges</button>
               <button type="button" onclick="setDrawerMode('valves'); closeAllCustomDropdowns()" class="block w-full rounded px-2.5 py-1.5 text-left font-mono text-sm text-white hover:bg-surface">Valves, Kits &amp; Controller Boards</button>
+              <button type="button" onclick="setDrawerMode('systems'); closeAllCustomDropdowns()" class="block w-full rounded px-2.5 py-1.5 text-left font-mono text-sm text-white hover:bg-surface">Dust Collector Systems</button>
               <button type="button" onclick="setDrawerMode('services'); closeAllCustomDropdowns()" class="block w-full rounded px-2.5 py-1.5 text-left font-mono text-sm text-white hover:bg-surface">Field Services</button>
             </div>
           </div>
@@ -191,8 +192,31 @@
               <button type="button" onclick="pickCustomOption('qServiceScope', 'ddLabel-serviceScope', 'Fluorescent UV Dust Leak Detection')" class="block w-full rounded px-2.5 py-1.5 text-left font-mono text-sm text-white hover:bg-surface">Fluorescent UV Dust Leak Detection</button>
               <button type="button" onclick="pickCustomOption('qServiceScope', 'ddLabel-serviceScope', 'Ultrasonic Cleaning & Tubesheet Inspection')" class="block w-full rounded px-2.5 py-1.5 text-left font-mono text-sm text-white hover:bg-surface">Ultrasonic Cleaning &amp; Tubesheet Inspection</button>
               <button type="button" onclick="pickCustomOption('qServiceScope', 'ddLabel-serviceScope', 'Emergency Shutdown Support')" class="block w-full rounded px-2.5 py-1.5 text-left font-mono text-sm text-white hover:bg-surface">Emergency Shutdown Support</button>
-              <button type="button" onclick="pickCustomOption('qServiceScope', 'ddLabel-serviceScope', 'New Dust Collector / Baghouse System')" class="block w-full rounded px-2.5 py-1.5 text-left font-mono text-sm text-white hover:bg-surface">New Dust Collector / Baghouse System</button>
             </div>
+          </div>
+
+          <!-- Dust Collector Systems Step 1 Controls -->
+          <div id="modeFields-systems" class="mode-group hidden space-y-3.5">
+          <div class="relative">
+            <span class="mb-1 block font-mono text-xs font-semibold tracking-wider text-muted uppercase">System Type</span>
+            <input type="hidden" id="qSystemType" value="Central Dust Collector — Baghouse" />
+            <button type="button" onclick="toggleCustomDropdown('dd-systemType')" class="flex w-full items-center justify-between rounded-md border border-line bg-pureBlack px-3 py-2 font-mono text-sm text-white transition hover:border-white">
+              <span id="ddLabel-systemType">Central Dust Collector — Baghouse</span>
+              <svg class="h-3.5 w-3.5 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" /></svg>
+            </button>
+            <div id="dd-systemType" class="custom-dd-menu absolute inset-x-0 z-30 mt-1 hidden rounded-md border border-line bg-pureBlack p-1 shadow-2xl">
+              <button type="button" onclick="pickCustomOption('qSystemType', 'ddLabel-systemType', 'Central Dust Collector — Baghouse')" class="block w-full rounded px-2.5 py-1.5 text-left font-mono text-sm text-white hover:bg-surface">Central Dust Collector — Baghouse</button>
+              <button type="button" onclick="pickCustomOption('qSystemType', 'ddLabel-systemType', 'Central Dust Collector — Cartridge')" class="block w-full rounded px-2.5 py-1.5 text-left font-mono text-sm text-white hover:bg-surface">Central Dust Collector — Cartridge</button>
+              <button type="button" onclick="pickCustomOption('qSystemType', 'ddLabel-systemType', 'Silo Bin Vent Collector')" class="block w-full rounded px-2.5 py-1.5 text-left font-mono text-sm text-white hover:bg-surface">Silo Bin Vent Collector</button>
+              <button type="button" onclick="pickCustomOption('qSystemType', 'ddLabel-systemType', 'Conveyor Transfer Point Collector')" class="block w-full rounded px-2.5 py-1.5 text-left font-mono text-sm text-white hover:bg-surface">Conveyor Transfer Point Collector</button>
+              <button type="button" onclick="pickCustomOption('qSystemType', 'ddLabel-systemType', 'System Components / Material Handling')" class="block w-full rounded px-2.5 py-1.5 text-left font-mono text-sm text-white hover:bg-surface">System Components / Material Handling</button>
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <label class="block"><span class="mb-1 block font-mono text-xs font-semibold tracking-wider text-muted uppercase">Airflow (CFM)</span><input id="qSystemCfm" type="text" oninput="updateWizardSummaryBadges()" placeholder="e.g. 5,000 or unknown" class="mt-0 w-full rounded-md border border-line bg-pureBlack px-3 py-2 font-mono text-sm text-white placeholder-muted/60 focus:border-white focus:outline-none" /></label>
+            <label class="block"><span class="mb-1 block font-mono text-xs font-semibold tracking-wider text-muted uppercase">Pickup Points</span><input id="qSystemPoints" type="text" oninput="updateWizardSummaryBadges()" placeholder="e.g. 3" class="mt-0 w-full rounded-md border border-line bg-pureBlack px-3 py-2 font-mono text-sm text-white placeholder-muted/60 focus:border-white focus:outline-none" /></label>
+          </div>
+          <label class="block"><span class="mb-1 block font-mono text-xs font-semibold tracking-wider text-muted uppercase">Material / Application</span><input id="qSystemMaterial" type="text" oninput="updateWizardSummaryBadges()" placeholder="e.g. cement silo fill, crusher discharge" class="mt-0 w-full rounded-md border border-line bg-pureBlack px-3 py-2 font-mono text-sm text-white placeholder-muted/60 focus:border-white focus:outline-none" /></label>
           </div>
 
           <!-- Valves, Kits & Controller Boards Step 1 Controls -->
@@ -505,6 +529,36 @@
             </div>
           </div>
 
+          <!-- Dust Collector Systems Step 2 Controls -->
+          <div id="step2SystemControls" class="hidden space-y-3.5">
+          <div class="relative">
+            <span class="mb-1 block font-mono text-xs font-semibold tracking-wider text-muted uppercase">Project Stage</span>
+            <input type="hidden" id="qSystemTimeline" value="Budgetary Quote" />
+            <button type="button" onclick="toggleCustomDropdown('dd-systemTimeline')" class="flex w-full items-center justify-between rounded-md border border-line bg-pureBlack px-3 py-2 font-mono text-sm text-white transition hover:border-white">
+              <span id="ddLabel-systemTimeline">Budgetary Quote</span>
+              <svg class="h-3.5 w-3.5 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" /></svg>
+            </button>
+            <div id="dd-systemTimeline" class="custom-dd-menu absolute inset-x-0 z-30 mt-1 hidden rounded-md border border-line bg-pureBlack p-1 shadow-2xl">
+              <button type="button" onclick="pickCustomOption('qSystemTimeline', 'ddLabel-systemTimeline', 'Budgetary Quote')" class="block w-full rounded px-2.5 py-1.5 text-left font-mono text-sm text-white hover:bg-surface">Budgetary Quote</button>
+              <button type="button" onclick="pickCustomOption('qSystemTimeline', 'ddLabel-systemTimeline', 'Planning — Next 3–6 Months')" class="block w-full rounded px-2.5 py-1.5 text-left font-mono text-sm text-white hover:bg-surface">Planning — Next 3–6 Months</button>
+              <button type="button" onclick="pickCustomOption('qSystemTimeline', 'ddLabel-systemTimeline', 'Ready to Purchase')" class="block w-full rounded px-2.5 py-1.5 text-left font-mono text-sm text-white hover:bg-surface">Ready to Purchase</button>
+              <button type="button" onclick="pickCustomOption('qSystemTimeline', 'ddLabel-systemTimeline', 'Replacing an Existing Collector')" class="block w-full rounded px-2.5 py-1.5 text-left font-mono text-sm text-white hover:bg-surface">Replacing an Existing Collector</button>
+            </div>
+          </div>
+          <div class="relative">
+            <span class="mb-1 block font-mono text-xs font-semibold tracking-wider text-muted uppercase">Installation</span>
+            <input type="hidden" id="qSystemInstall" value="Include Installation by Our Field Crew" />
+            <button type="button" onclick="toggleCustomDropdown('dd-systemInstall')" class="flex w-full items-center justify-between rounded-md border border-line bg-pureBlack px-3 py-2 font-mono text-sm text-white transition hover:border-white">
+              <span id="ddLabel-systemInstall">Include Installation by Our Field Crew</span>
+              <svg class="h-3.5 w-3.5 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" /></svg>
+            </button>
+            <div id="dd-systemInstall" class="custom-dd-menu absolute inset-x-0 z-30 mt-1 hidden rounded-md border border-line bg-pureBlack p-1 shadow-2xl">
+              <button type="button" onclick="pickCustomOption('qSystemInstall', 'ddLabel-systemInstall', 'Include Installation by Our Field Crew')" class="block w-full rounded px-2.5 py-1.5 text-left font-mono text-sm text-white hover:bg-surface">Include Installation by Our Field Crew</button>
+              <button type="button" onclick="pickCustomOption('qSystemInstall', 'ddLabel-systemInstall', 'Equipment Only — Delivered')" class="block w-full rounded px-2.5 py-1.5 text-left font-mono text-sm text-white hover:bg-surface">Equipment Only — Delivered</button>
+            </div>
+          </div>
+          </div>
+
           <!-- Valves, Kits & Controller Boards Step 2 Controls -->
           <div id="step2ValveControls" class="hidden space-y-3.5">
 
@@ -628,7 +682,7 @@
       <div class="rounded-lg border border-line bg-surface px-3 py-2.5">
         <span class="mb-1.5 block font-mono text-[11px] font-semibold tracking-[0.18em] text-muted uppercase">Specification Summary</span>
         <p id="specSummaryLine" class="font-mono text-sm font-semibold text-white">Filter Bags &bull; Pulse-Jet &bull; Donaldson Torit</p>
-        <ul class="mt-1.5 space-y-0.5 font-mono text-xs text-muted">
+        <ul id="specSummaryBullets" class="mt-1.5 space-y-0.5 font-mono text-xs text-muted">
           <li>&bull; Same-day engineering cross-reference from Hood River, OR</li>
           <li>&bull; 100% OEM tube-sheet fitment guarantee</li>
         </ul>
@@ -793,12 +847,13 @@
   });
 
   function setDrawerMode(modeName) {
-    activeDrawerMode = ['bags', 'cages', 'cartridges', 'valves', 'services'].includes(modeName) ? modeName : 'bags';
+    activeDrawerMode = ['bags', 'cages', 'cartridges', 'valves', 'systems', 'services'].includes(modeName) ? modeName : 'bags';
     const labels = {
       bags: 'Filter Bags',
       cages: 'Cages & Venturis',
       cartridges: 'Cartridges',
       valves: 'Valves, Kits & Controller Boards',
+      systems: 'Dust Collector Systems',
       services: 'Field Services'
     };
     const divLabel = document.getElementById('ddLabel-division');
@@ -813,6 +868,7 @@
       cages: 'step2CageControls',
       cartridges: 'step2CartridgeControls',
       valves: 'step2ValveControls',
+      systems: 'step2SystemControls',
       services: 'step2ServiceControls'
     };
     Object.values(step2Groups).forEach((id) => {
@@ -823,25 +879,54 @@
     if (activeStep2El) activeStep2El.classList.remove('hidden');
 
     const oemBlock = document.getElementById('wizStep1OemBlock');
-    if (oemBlock) oemBlock.classList.toggle('hidden', activeDrawerMode === 'valves');
+    if (oemBlock) oemBlock.classList.toggle('hidden', activeDrawerMode === 'valves' || activeDrawerMode === 'systems');
 
     const dimBlock = document.getElementById('wizStep1DimensionsBlock');
-    if (dimBlock) dimBlock.classList.toggle('hidden', activeDrawerMode === 'services' || activeDrawerMode === 'valves' || activeDrawerMode === 'cartridges');
+    if (dimBlock) dimBlock.classList.toggle('hidden', activeDrawerMode === 'services' || activeDrawerMode === 'systems' || activeDrawerMode === 'valves' || activeDrawerMode === 'cartridges');
 
     const cartPartBlock = document.getElementById('wizStep1CartridgePartBlock');
     if (cartPartBlock) cartPartBlock.classList.toggle('hidden', activeDrawerMode !== 'cartridges');
 
     const unknownDimsLabel = document.getElementById('wizStep1UnknownDimsLabel');
-    if (unknownDimsLabel) unknownDimsLabel.classList.toggle('hidden', activeDrawerMode === 'services' || activeDrawerMode === 'valves' || activeDrawerMode === 'cartridges');
+    if (unknownDimsLabel) unknownDimsLabel.classList.toggle('hidden', activeDrawerMode === 'services' || activeDrawerMode === 'systems' || activeDrawerMode === 'valves' || activeDrawerMode === 'cartridges');
 
     const endConstBlock = document.getElementById('wizStep2EndConstBlock');
     if (endConstBlock) endConstBlock.classList.toggle('hidden', activeDrawerMode !== 'bags');
+
+    const bullets = document.getElementById('specSummaryBullets');
+    if (bullets) bullets.innerHTML = activeDrawerMode === 'systems'
+      ? '<li>&bull; Sized to your CFM, pickup points and material</li><li>&bull; Delivered and installed by our field crews</li>'
+      : '<li>&bull; Same-day engineering cross-reference from Hood River, OR</li><li>&bull; 100% OEM tube-sheet fitment guarantee</li>';
+    const prog2 = document.getElementById('progLabel-2');
+    if (prog2) prog2.textContent = activeDrawerMode === 'systems' ? '02. Project' : '02. Media / Ends';
+    if (currentWizardStep === 1) {
+      const c = document.getElementById('wizardStepCounter');
+      const t = document.getElementById('wizardStepTitle');
+      if (c) c.textContent = activeDrawerMode === 'valves' ? 'Step 1 of 3 // Brand & Part #' : activeDrawerMode === 'systems' ? 'Step 1 of 3 // System & Application' : 'Step 1 of 3 // Style & Collector';
+      if (t) t.textContent = activeDrawerMode === 'valves' ? 'Select Brand & Part Number(s)' : activeDrawerMode === 'systems' ? 'Select System & Application' : 'Select Style & Collector';
+    }
 
     renderDrawerOemChips('');
     updateWizardSummaryBadges();
   }
 
+  function getSystemFields() {
+    const v = (id) => document.getElementById(id)?.value.trim() || '';
+    return {
+      type: v('qSystemType') || 'Central Dust Collector — Baghouse',
+      cfm: v('qSystemCfm') || 'TBD',
+      points: v('qSystemPoints') || 'TBD',
+      material: v('qSystemMaterial') || 'TBD',
+      stage: v('qSystemTimeline') || 'Budgetary Quote',
+      install: v('qSystemInstall') || 'Include Installation by Our Field Crew'
+    };
+  }
+
   function getStep1SummaryText() {
+    if (activeDrawerMode === 'systems') {
+      const f = getSystemFields();
+      return `${f.type} • ${f.cfm === 'TBD' ? 'CFM TBD' : f.cfm + ' CFM'}`;
+    }
     if (activeDrawerMode === 'valves') {
       const brand = document.getElementById('qValveBrand')?.value || 'Goyen® (Original / Replacement)';
       const partNum = document.getElementById('qValvePartNum')?.value.trim() || 'Part # TBD';
@@ -873,6 +958,10 @@
   }
 
   function getStep2SummaryText() {
+    if (activeDrawerMode === 'systems') {
+      const f = getSystemFields();
+      return `${f.stage} · ${f.install}`;
+    }
     if (activeDrawerMode === 'valves') {
       const conn  = document.getElementById('qValveConn')?.value  || '1" NPT / Dresser';
       const elast = document.getElementById('qValveElast')?.value || 'Standard TPE / Buna-N — 110V/120V AC';
@@ -958,12 +1047,12 @@
 
     const stepMeta = {
       1: {
-        counter: activeDrawerMode === 'valves' ? 'Step 1 of 3 // Brand & Part #' : 'Step 1 of 3 // Style & Collector',
-        title: activeDrawerMode === 'valves' ? 'Select Brand & Part Number(s)' : 'Select Style & Collector'
+        counter: activeDrawerMode === 'valves' ? 'Step 1 of 3 // Brand & Part #' : activeDrawerMode === 'systems' ? 'Step 1 of 3 // System & Application' : 'Step 1 of 3 // Style & Collector',
+        title: activeDrawerMode === 'valves' ? 'Select Brand & Part Number(s)' : activeDrawerMode === 'systems' ? 'Select System & Application' : 'Select Style & Collector'
       },
       2: {
-        counter: activeDrawerMode === 'valves' ? 'Step 2 of 3 // Connection & Elastomer' : activeDrawerMode === 'cages' ? 'Step 2 of 3 // Cage Hardware' : 'Step 2 of 3 // Filter Media',
-        title: activeDrawerMode === 'valves' ? 'Connection Size & Elastomer / Voltage' : activeDrawerMode === 'cages' ? 'Cage Hardware & Finish' : 'Select Filter Media'
+        counter: activeDrawerMode === 'valves' ? 'Step 2 of 3 // Connection & Elastomer' : activeDrawerMode === 'systems' ? 'Step 2 of 3 // Project & Installation' : activeDrawerMode === 'cages' ? 'Step 2 of 3 // Cage Hardware' : 'Step 2 of 3 // Filter Media',
+        title: activeDrawerMode === 'valves' ? 'Connection Size & Elastomer / Voltage' : activeDrawerMode === 'systems' ? 'Project Stage & Installation' : activeDrawerMode === 'cages' ? 'Cage Hardware & Finish' : 'Select Filter Media'
       },
       3: { counter: 'Step 3 of 3 // Quantity & Contact', title: 'Quantity & Send RFQ' }
     };
@@ -1040,6 +1129,9 @@
       const el = document.getElementById(id);
       if (el && preset[key] && [...el.options].some((o) => o.value === preset[key])) el.value = preset[key];
     });
+    if (preset.systemType) {
+      pickCustomOption('qSystemType', 'ddLabel-systemType', preset.systemType);
+    }
     if (preset.serviceType) {
       pickCustomOption('qServiceScope', 'ddLabel-serviceScope', preset.serviceType);
     }
@@ -1146,6 +1238,18 @@
         'Elastomer & Voltage':   vElast
       };
       subjectTag = `${vBrand} [${vPart}]`;
+    } else if (activeDrawerMode === 'systems') {
+      const f = getSystemFields();
+      specFields = {
+        'Division':               'DUST COLLECTOR SYSTEMS',
+        'System Type':            f.type,
+        'Airflow (CFM)':          f.cfm,
+        'Pickup Points':          f.points,
+        'Material / Application': f.material,
+        'Project Stage':          f.stage,
+        'Installation':           f.install
+      };
+      subjectTag = `${f.type} [${f.cfm} CFM]`;
     } else {
       const oem  = document.getElementById('qOemBadge')?.textContent.trim() || 'Other / Custom';
 
@@ -1374,7 +1478,7 @@
   }
 
   /* ── data-rfq-* hooks ─────────────────────────────────────────────────── */
-  const PRESET_KEYS = ['mode', 'oem', 'bagStyle', 'media', 'cageStyle', 'endCap', 'valveBrand', 'partNum', 'serviceType', 'note', 'diameter', 'length', 'valveVoltage', 'cageMaterial', 'cageConstruction', 'cageWire', 'bagTop', 'bagBottom', 'fabricWeight', 'wearCuff'];
+  const PRESET_KEYS = ['mode', 'oem', 'bagStyle', 'media', 'cageStyle', 'endCap', 'valveBrand', 'partNum', 'serviceType', 'systemType', 'note', 'diameter', 'length', 'valveVoltage', 'cageMaterial', 'cageConstruction', 'cageWire', 'bagTop', 'bagBottom', 'fabricWeight', 'wearCuff'];
 
   function presetFromElement(el) {
     const preset = {};
