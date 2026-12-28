@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 600" preserveAspectRatio="xMidYMid slice" fill="none" stroke="#fff" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" font-family="JetBrains Mono, ui-monospace, monospace">
+<defs>
+<linearGradient id="fade" x1="0" x2="1"><stop offset="0" stop-color="#fff"/><stop offset=".27" stop-color="#fff"/><stop offset=".40" stop-color="#fff" stop-opacity="0"/><stop offset=".60" stop-color="#fff" stop-opacity="0"/><stop offset=".73" stop-color="#fff"/><stop offset="1" stop-color="#fff"/></linearGradient>
+<linearGradient id="vfade" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset=".2" stop-color="#fff"/><stop offset=".85" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity=".25"/></linearGradient>
+<mask id="m"><rect width="100%" height="100%" fill="url(#fade)"/></mask><mask id="mv"><rect width="100%" height="100%" fill="url(#vfade)"/></mask>
+<pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".9" fill="#fff" stroke="none"/></pattern>
+<marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10" fill="none" stroke="#fff" stroke-width="1.2"/></marker>
+</defs><g mask="url(#mv)"><g mask="url(#m)"><rect width="100%" height="100%" fill="url(#dots)" stroke="none" opacity=".22"/>
+<g transform="translate(8,48) scale(.84)">
+<path d="M80 70H176" stroke-width="2.6"/>
+<ellipse cx="128.0" cy="70" rx="48.0" ry="5"/>
+<path d="M96.0 70V500" opacity="1"/>
+<path d="M108.8 70V500" opacity="0.55"/>
+<path d="M121.6 70V500" opacity="0.55"/>
+<path d="M134.4 70V500" opacity="0.55"/>
+<path d="M147.2 70V500" opacity="0.55"/>
+<path d="M160.0 70V500" opacity="1"/>
+<ellipse cx="128.0" cy="106" rx="32.0" ry="4" opacity=".7"/>
+<ellipse cx="128.0" cy="142" rx="32.0" ry="4" opacity=".7"/>
+<ellipse cx="128.0" cy="178" rx="32.0" ry="4" opacity=".7"/>
+<ellipse cx="128.0" cy="214" rx="32.0" ry="4" opacity=".7"/>
+<ellipse cx="128.0" cy="250" rx="32.0" ry="4" opacity=".7"/>
+<ellipse cx="128.0" cy="286" rx="32.0" ry="4" opacity=".7"/>
+<ellipse cx="128.0" cy="322" rx="32.0" ry="4" opacity=".7"/>
+<ellipse cx="128.0" cy="358" rx="32.0" ry="4" opacity=".7"/>
+<ellipse cx="128.0" cy="394" rx="32.0" ry="4" opacity=".7"/>
+<ellipse cx="128.0" cy="430" rx="32.0" ry="4" opacity=".7"/>
+<ellipse cx="128.0" cy="466" rx="32.0" ry="4" opacity=".7"/>
+<path d="M96 500V506Q96 514 104 514H152Q160 514 160 506V500"/>
+<path d="M98 74Q116 110 118 140M158 74Q140 110 138 140" stroke-dasharray="4 3"/>
+<text x="182" y="74" font-size="11" fill="#fff" stroke="none" text-anchor="start" opacity="0.75" letter-spacing="1.5">TURNED FLANGE</text>
+<text x="174" y="122" font-size="11" fill="#fff" stroke="none" text-anchor="start" opacity="0.75" letter-spacing="1.5">SPUN VENTURI</text>
+<text x="174" y="512" font-size="11" fill="#fff" stroke="none" text-anchor="start" opacity="0.75" letter-spacing="1.5">WELDED CUP</text>
+<path d="M56 70V514" opacity=".35"/>
+<path d="M48 70H64M48 514H64" opacity=".5"/>
+<text x="40" y="285.0" font-size="12" fill="#fff" stroke="none" opacity=".75" text-anchor="middle" transform="rotate(-90 40 285.0)" letter-spacing="1.5">120" LENGTH</text>
+<text x="86" y="44" font-size="12" fill="#fff" stroke="none" text-anchor="start" opacity="0.8" letter-spacing="1.5">ROUND TOP-LOAD</text>
+<path d="M282 110H350" stroke-width="2.4"/>
+<path d="M290.0 110V490" opacity="1"/>
+<path d="M303.0 110V490" opacity="0.55"/>
+<path d="M316.0 110V490" opacity="0.55"/>
+<path d="M329.0 110V490" opacity="0.55"/>
+<path d="M342.0 110V490" opacity="1"/>
+<ellipse cx="316.0" cy="144" rx="26.0" ry="4" opacity=".7"/>
+<ellipse cx="316.0" cy="178" rx="26.0" ry="4" opacity=".7"/>
+<ellipse cx="316.0" cy="212" rx="26.0" ry="4" opacity=".7"/>
+<ellipse cx="316.0" cy="246" rx="26.0" ry="4" opacity=".7"/>
+<ellipse cx="316.0" cy="280" rx="26.0" ry="4" opacity=".7"/>
+<ellipse cx="316.0" cy="348" rx="26.0" ry="4" opacity=".7"/>
+<ellipse cx="316.0" cy="382" rx="26.0" ry="4" opacity=".7"/>
+<ellipse cx="316.0" cy="416" rx="26.0" ry="4" opacity=".7"/>
+<ellipse cx="316.0" cy="450" rx="26.0" ry="4" opacity=".7"/>
+<path d="M290 490V496Q290 504 298 504H334Q342 504 342 496V490"/>
+<rect x="284" y="291.0" width="64" height="18" rx="3" fill="#000"/>
+<path d="M284 300.0H348" stroke-dasharray="3 3"/>
+<path d="M356 286.0A16 16 0 0 1 356 314.0" marker-end="url(#ar)" opacity=".8"/>
+<text x="368" y="304.0" font-size="11" fill="#fff" stroke="none" text-anchor="start" opacity="0.75" letter-spacing="1.5">TWIST-LOCK</text>
+<text x="282" y="84" font-size="12" fill="#fff" stroke="none" text-anchor="start" opacity="0.8" letter-spacing="1.5">2-PIECE</text>
+<text x="40" y="575" font-size="12" fill="#fff" stroke="none" text-anchor="start" opacity="0.55" letter-spacing="1.5">FIG. 1 — ROUND &amp; MULTI-SECTION CAGES</text>
+</g><g transform="translate(252,48) scale(.84)">
+<path d="M1168 90H1252" stroke-width="2.4"/>
+<path d="M1180.0 90V490" opacity="1"/>
+<path d="M1195.0 90V490" opacity="0.55"/>
+<path d="M1210.0 90V490" opacity="0.55"/>
+<path d="M1225.0 90V490" opacity="0.55"/>
+<path d="M1240.0 90V490" opacity="1"/>
+<ellipse cx="1210.0" cy="130" rx="30.0" ry="4" opacity=".7"/>
+<ellipse cx="1210.0" cy="170" rx="30.0" ry="4" opacity=".7"/>
+<ellipse cx="1210.0" cy="210" rx="30.0" ry="4" opacity=".7"/>
+<ellipse cx="1210.0" cy="250" rx="30.0" ry="4" opacity=".7"/>
+<ellipse cx="1210.0" cy="290" rx="30.0" ry="4" opacity=".7"/>
+<ellipse cx="1210.0" cy="330" rx="30.0" ry="4" opacity=".7"/>
+<ellipse cx="1210.0" cy="370" rx="30.0" ry="4" opacity=".7"/>
+<ellipse cx="1210.0" cy="410" rx="30.0" ry="4" opacity=".7"/>
+<ellipse cx="1210.0" cy="450" rx="30.0" ry="4" opacity=".7"/>
+<path d="M1180 490V496Q1180 504 1188 504H1232Q1240 504 1240 496V490"/>
+<text x="1254" y="96" font-size="12" fill="#fff" stroke="none" text-anchor="start" opacity="0.8" letter-spacing="1.5">OVAL</text>
+<rect x="1290" y="110" width="44" height="120" rx="22"/>
+<circle cx="1333.0" cy="170.0" r="2.4" fill="#fff" stroke="none"/>
+<circle cx="1330.9" cy="195.6" r="2.4" fill="#fff" stroke="none"/>
+<circle cx="1325.1" cy="216.1" r="2.4" fill="#fff" stroke="none"/>
+<circle cx="1316.7" cy="227.5" r="2.4" fill="#fff" stroke="none"/>
+<circle cx="1307.3" cy="227.5" r="2.4" fill="#fff" stroke="none"/>
+<circle cx="1298.9" cy="216.1" r="2.4" fill="#fff" stroke="none"/>
+<circle cx="1293.1" cy="195.6" r="2.4" fill="#fff" stroke="none"/>
+<circle cx="1291.0" cy="170.0" r="2.4" fill="#fff" stroke="none"/>
+<circle cx="1293.1" cy="144.4" r="2.4" fill="#fff" stroke="none"/>
+<circle cx="1298.9" cy="123.9" r="2.4" fill="#fff" stroke="none"/>
+<circle cx="1307.3" cy="112.5" r="2.4" fill="#fff" stroke="none"/>
+<circle cx="1316.7" cy="112.5" r="2.4" fill="#fff" stroke="none"/>
+<circle cx="1325.1" cy="123.9" r="2.4" fill="#fff" stroke="none"/>
+<circle cx="1330.9" cy="144.4" r="2.4" fill="#fff" stroke="none"/>
+<text x="1312" y="252" font-size="11" fill="#fff" stroke="none" text-anchor="middle" opacity="0.75" letter-spacing="1.5">OVAL END</text>
+<path d="M1460.0 106.0L1472.4 123.6L1492.0 114.6L1493.9 136.1L1515.4 138.0L1506.4 157.6L1524.0 170.0L1506.4 182.4L1515.4 202.0L1493.9 203.9L1492.0 225.4L1472.4 216.4L1460.0 234.0L1447.6 216.4L1428.0 225.4L1426.1 203.9L1404.6 202.0L1413.6 182.4L1396.0 170.0L1413.6 157.6L1404.6 138.0L1426.1 136.1L1428.0 114.6L1447.6 123.6Z"/>
+<circle cx="1460.0" cy="106.0" r="2.8" fill="#fff" stroke="none"/>
+<circle cx="1492.0" cy="114.6" r="2.8" fill="#fff" stroke="none"/>
+<circle cx="1515.4" cy="138.0" r="2.8" fill="#fff" stroke="none"/>
+<circle cx="1524.0" cy="170.0" r="2.8" fill="#fff" stroke="none"/>
+<circle cx="1515.4" cy="202.0" r="2.8" fill="#fff" stroke="none"/>
+<circle cx="1492.0" cy="225.4" r="2.8" fill="#fff" stroke="none"/>
+<circle cx="1460.0" cy="234.0" r="2.8" fill="#fff" stroke="none"/>
+<circle cx="1428.0" cy="225.4" r="2.8" fill="#fff" stroke="none"/>
+<circle cx="1404.6" cy="202.0" r="2.8" fill="#fff" stroke="none"/>
+<circle cx="1396.0" cy="170.0" r="2.8" fill="#fff" stroke="none"/>
+<circle cx="1404.6" cy="138.0" r="2.8" fill="#fff" stroke="none"/>
+<circle cx="1428.0" cy="114.6" r="2.8" fill="#fff" stroke="none"/>
+<circle cx="1460" cy="170" r="74" opacity=".4"/>
+<text x="1460" y="266" font-size="11" fill="#fff" stroke="none" text-anchor="middle" opacity="0.75" letter-spacing="1.5">STAR RING · 12 WIRES</text>
+<path d="M1370 360V450M1362 360H1378M1362 450H1378" stroke-width="2"/>
+<path d="M1370 366Q1440 388 1520 394H1560M1370 444Q1440 422 1520 416H1560" />
+<path d="M1520 394V416" opacity=".5"/>
+<text x="1370" y="348" font-size="11" fill="#fff" stroke="none" text-anchor="start" opacity="0.7" letter-spacing="1.5">SPUN VENTURI</text>
+<text x="1560" y="575" font-size="12" fill="#fff" stroke="none" text-anchor="end" opacity="0.55" letter-spacing="1.5">FIG. 2 — OVAL, STAR RING &amp; VENTURI</text>
+</g></g></g></svg>
